@@ -1,0 +1,62 @@
+# Prior planning round. Fictional. Used to show a drift in cost to serve.
+meta:
+  title: FY25 plan
+  author: Network Planning
+  date: "2025-03-01"
+  audience: Associate director, network planning, and staff
+  classification: Internal — fictional
+storyline:
+  governing_thought: The FY25 plan holds consumer cost to serve at $41 per line.
+  sections:
+    - id: main
+      title: Prior plan
+      intent: Record the numbers the last plan used
+evidence:
+  - tag: EV-CTS
+    source: FY25 plan workbook (fictional)
+    date: "2025-03-01"
+  - tag: EV-ARPU
+    source: FY25 plan workbook (fictional)
+    date: "2025-03-01"
+  - tag: EV-TAKEUP
+    source: FY25 plan workbook (fictional)
+    date: "2025-03-01"
+  - tag: EV-PILOT
+    source: FY25 plan workbook (fictional)
+    date: "2025-03-01"
+metrics:
+  - id: cts
+    name: Cost to serve
+    value: 41
+    unit: USD/line/month
+    segment: consumer
+    period: FY25
+    source: FY25 plan workbook (fictional)
+    evidence_tag: EV-CTS
+  - id: arpu
+    name: Blended ARPU
+    value: 61
+    unit: USD/line/month
+    segment: consumer
+    period: FY25
+    source: FY25 plan workbook (fictional)
+    evidence_tag: EV-ARPU
+  - id: takeup
+    name: Fiber take-up
+    value: 0.27
+    unit: fraction
+    segment: fiber
+    period: year 2
+    source: FY25 plan workbook (fictional)
+    evidence_tag: EV-TAKEUP
+assumptions:
+  - id: pilot_months
+    name: Pilot length
+    value: 12
+    unit: month
+    source: FY25 plan workbook (fictional)
+    evidence_tag: EV-PILOT
+slides:
+  - id: prior-title
+    layout: title
+    action_title: FY25 network plan

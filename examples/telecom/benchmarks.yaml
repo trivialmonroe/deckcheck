@@ -1,0 +1,50 @@
+# Fictional ranges for the Northline example. Not a carrier's private data.
+benchmarks:
+  - metric: cost_to_serve
+    unit: USD/line/month
+    low: 22
+    typical: 32
+    high: 40
+    segment: consumer
+    period: FY25-FY26
+    source: Fictional composite of published access-cost ranges
+    date_captured: "2025-06-01"
+    notes: Illustrative band for a consumer fiber line.
+  - metric: arpu
+    unit: USD/line/year
+    low: 576
+    typical: 756
+    high: 936
+    segment: consumer
+    period: FY25-FY26
+    source: Fictional composite of public ARPU disclosures, stored per year
+    date_captured: "2025-06-01"
+    notes: The deck states ARPU per month. Pint converts.
+  - metric: takeup
+    unit: fraction
+    low: 0.15
+    typical: 0.27
+    high: 0.40
+    segment: fiber
+    period: year 2
+    source: Fictional take-up band for overbuild fiber
+    date_captured: "2025-06-01"
+  - metric: capex_per_home
+    unit: USD/home
+    low: 250
+    typical: 400
+    high: 650
+    segment: fiber
+    period: FY26
+    source: Fictional build-cost band per home passed
+    date_captured: "2025-11-01"
+  - metric: churn
+    unit: percent/month
+    low: 0.6
+    typical: 1.0
+    high: 1.8
+    segment: consumer
+    period: FY22
+    source: Fictional churn band captured for a prior planning cycle
+    date_captured: "2022-01-01"
+    notes: Old on purpose, so the stale-benchmark check fires.

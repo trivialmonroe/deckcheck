@@ -1,0 +1,441 @@
+{
+  "tool": "deckcheck",
+  "version": "0.1.0",
+  "target": "examples/telecom/spec.yaml",
+  "status": "fail",
+  "prose_score": 25,
+  "prose_band": "rewrite",
+  "counts": {
+    "pass": 117,
+    "warn": 17,
+    "fail": 27
+  },
+  "failures": [
+    {
+      "check_id": "BENCH-RANGE",
+      "status": "fail",
+      "category": "analysis",
+      "location": "cts",
+      "message": "Cost to serve is outside the benchmark band (46 USD/line/month vs 22\u201340).",
+      "fix": "Explain the gap on the slide or correct the number.",
+      "evidence": "46 USD/line/month = 46 USD/line/month; band 22 to 40 (typical 32); source: Fictional composite of published access-cost ranges; captured 2025-06-01"
+    },
+    {
+      "check_id": "BRIDGE-SUM",
+      "status": "fail",
+      "category": "analysis",
+      "location": "s-bridge",
+      "message": "Bridge 'cts_bridge' does not reconcile: 46 + steps = 28, stated end is 26.",
+      "fix": "Correct the end point or one of the steps before the slide is shown.",
+      "evidence": "USD/line/month"
+    },
+    {
+      "check_id": "CLAIM-COVERAGE",
+      "status": "fail",
+      "category": "analysis",
+      "location": "s-two c-upside",
+      "message": "Claim 'Upside of $12 million' has no evidence tag and no ledger condition.",
+      "fix": "Attach an evidence tag from the catalog and a WWHTBT condition."
+    },
+    {
+      "check_id": "LEDGER-ORPHAN",
+      "status": "fail",
+      "category": "analysis",
+      "location": "cond-orphan",
+      "message": "Load-bearing condition is not cited by any slide: Wholesale dark-fiber rates stay flat through FY27.",
+      "fix": "Put the condition on the slide that depends on it, or drop it from the ledger."
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "fail",
+      "category": "structure",
+      "location": "s-two",
+      "message": "Numbers on the slide have no source.",
+      "fix": "Add a source with a label and a date.",
+      "evidence": "$12 million"
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "fail",
+      "category": "structure",
+      "location": "slide 11",
+      "message": "Rendered slide has numbers and no source footer.",
+      "fix": "Add a footer that starts with 'Source:'.",
+      "evidence": "$12 million"
+    },
+    {
+      "check_id": "PAYBACK",
+      "status": "fail",
+      "category": "analysis",
+      "location": "annual_contribution",
+      "message": "Payback at the base case is 6.51 years on capex 420.00 million.",
+      "fix": "Lower capex or raise the annual contribution before this goes to the committee.",
+      "evidence": "warn>4.0 fail>6.0"
+    },
+    {
+      "check_id": "PCT-SUM",
+      "status": "fail",
+      "category": "analysis",
+      "location": "s-mix",
+      "message": "'capex_mix' sums to 95 percent, not 100 (tolerance 0.1).",
+      "fix": "Find the missing slice or change the stated total."
+    },
+    {
+      "check_id": "PRIOR-DRIFT",
+      "status": "fail",
+      "category": "analysis",
+      "location": "cts",
+      "message": "Cost to serve moved 12.2% from 'FY25 plan', past the 5.0% tolerance.",
+      "fix": "Call out the change in the action title, or restore the prior number.",
+      "evidence": "now 46 USD/line/month; prior 41 USD/line/month (41 USD/line/month) in 'FY25 plan'"
+    },
+    {
+      "check_id": "PROSE-BUZZ",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop title",
+      "message": "If you mean 'use', say 'use'. If you mean operating leverage, say that. Found 'leverage'.",
+      "evidence": "leverage"
+    },
+    {
+      "check_id": "PROSE-BUZZ",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop title",
+      "message": "Name the cost or revenue effect in units. Found 'synergies'.",
+      "evidence": "synergies"
+    },
+    {
+      "check_id": "PROSE-LENGTH",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop bullet 2",
+      "message": "Bullet is 23 words (warn over 16, fail over 22).",
+      "fix": "Cut it to one idea, or move the rest into the appendix."
+    },
+    {
+      "check_id": "PROSE-LLM",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop bullet 1",
+      "message": "Delete the throat-clearing and start at the fact. Found 'It's important to note that'.",
+      "fix": "Delete this phrase.",
+      "evidence": "It's important to note that"
+    },
+    {
+      "check_id": "PROSE-LLM",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop bullet 1",
+      "message": "Name the decision the team can now make. Found 'empower'.",
+      "evidence": "empower"
+    },
+    {
+      "check_id": "PROSE-LLM",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop bullet 1",
+      "message": "Replace 'delve' with a plain verb such as 'examine' or 'review'. Found 'delve'.",
+      "fix": "Replace with 'examine'.",
+      "evidence": "delve"
+    },
+    {
+      "check_id": "PROSE-LLM",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop bullet 1",
+      "message": "Use 'use'. Found 'utilize'.",
+      "fix": "Replace with 'use'.",
+      "evidence": "utilize"
+    },
+    {
+      "check_id": "PROSE-LLM",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop title",
+      "message": "Name the parts instead of calling them holistic. Found 'holistic'.",
+      "evidence": "holistic"
+    },
+    {
+      "check_id": "PROSE-LLM",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop title",
+      "message": "Name the shift in one concrete noun. Found 'paradigm'.",
+      "evidence": "paradigm"
+    },
+    {
+      "check_id": "PROSE-LLM",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop title",
+      "message": "Name what actually joins, or delete the word. Found 'seamless'.",
+      "evidence": "seamless"
+    },
+    {
+      "check_id": "PROSE-LLM",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop title",
+      "message": "Say what changes: cost, revenue, time, or risk. Found 'unlock'.",
+      "evidence": "unlock"
+    },
+    {
+      "check_id": "PROSE-SLOP",
+      "status": "fail",
+      "category": "prose",
+      "location": "deck",
+      "message": "slop-guard score 5/100 (saturated).",
+      "fix": "Replace 'leverage' with the specific action, result, or evidence. Cut 'seamless' unless you can name the concrete property, metric, or consequence. Replace 'paradigm' with the concrete object, event, or claim.",
+      "evidence": "words=354"
+    },
+    {
+      "check_id": "PROSE-SLOP",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop",
+      "message": "slop-guard score 0/100 (saturated).",
+      "fix": "Replace 'leverage' with the specific action, result, or evidence. Cut 'seamless' unless you can name the concrete property, metric, or consequence. Replace 'paradigm' with the concrete object, event, or claim.",
+      "evidence": "words=52"
+    },
+    {
+      "check_id": "STRUCT-ONE",
+      "status": "fail",
+      "category": "structure",
+      "location": "s-two",
+      "message": "The title carries more than one sentence. Split the slide.",
+      "fix": "Keep one takeaway in the title and move the second to its own slide.",
+      "evidence": "Densify fiber in the top metros. Fund it from the copper harvest."
+    },
+    {
+      "check_id": "STRUCT-TITLE",
+      "status": "fail",
+      "category": "structure",
+      "location": "s-overview",
+      "message": "Title reads as a topic label: 'Market overview'.",
+      "fix": "Rewrite it as one sentence with a verb that states the takeaway."
+    },
+    {
+      "check_id": "TABLE-SCHEMA",
+      "status": "fail",
+      "category": "analysis",
+      "location": "builds",
+      "message": "Row 3 column 'takeup' failed less_than_or_equal_to(1.0): 1.4.",
+      "fix": "Fix the cell or tighten the story so the table matches the schema.",
+      "evidence": "column=takeup check=less_than_or_equal_to(1.0)"
+    },
+    {
+      "check_id": "WWHTBT-BASE",
+      "status": "fail",
+      "category": "analysis",
+      "location": "takeup",
+      "message": "Base annual_contribution is 64.51 million, below the hurdle 70.00 million. Break-even takeup is 0.3038 versus the base 0.28.",
+      "fix": "Do not take the case at the base. Show the break-even on the slide."
+    },
+    {
+      "check_id": "WWHTBT-KILLER",
+      "status": "fail",
+      "category": "analysis",
+      "location": "cond-takeup",
+      "message": "Killer condition confidence is 0.35. Below 0.5 the case should not go forward on this belief.",
+      "fix": "The three-metro trial shows at least 22 percent by month 12.",
+      "evidence": "Take-up reaches 28 percent of homes passed by month 24."
+    }
+  ],
+  "warnings": [
+    {
+      "check_id": "BENCH-MISSING",
+      "status": "warn",
+      "category": "analysis",
+      "location": "wacc",
+      "message": "No benchmark is stored for 'wacc' in segment 'corporate'.",
+      "fix": "Import a range before this number is used in a decision."
+    },
+    {
+      "check_id": "BENCH-STALE",
+      "status": "warn",
+      "category": "analysis",
+      "location": "churn",
+      "message": "Benchmark for 'churn' was captured 2022-01-01, 1520 days before 2026-03-01.",
+      "fix": "Refresh the range or label the slide as using an old band.",
+      "evidence": "Fictional churn band captured for a prior planning cycle"
+    },
+    {
+      "check_id": "PROSE-BUZZ",
+      "status": "warn",
+      "category": "prose",
+      "location": "s-slop bullet 1",
+      "message": "'Robust' is hiding the standard: uptime, error rate, or sample size. Found 'robust'.",
+      "evidence": "robust"
+    },
+    {
+      "check_id": "PROSE-FILLER",
+      "status": "warn",
+      "category": "prose",
+      "location": "s-slop bullet 1",
+      "message": "Use 'to'. Found 'in order to'.",
+      "fix": "Replace with 'to'.",
+      "evidence": "in order to"
+    },
+    {
+      "check_id": "PROSE-LENGTH",
+      "status": "warn",
+      "category": "prose",
+      "location": "s-slop bullet 1",
+      "message": "Bullet is 20 words (warn over 16, fail over 22).",
+      "fix": "Cut it to one idea, or move the rest into the appendix."
+    },
+    {
+      "check_id": "PROSE-PASSIVE",
+      "status": "warn",
+      "category": "prose",
+      "location": "s-slop bullet 2",
+      "message": "Passive construction 'are expected'. Name the actor.",
+      "fix": "This one is a judgment call; deckcheck does not rewrite it.",
+      "evidence": "are expected"
+    },
+    {
+      "check_id": "PROSE-PROSELINT",
+      "status": "warn",
+      "category": "prose",
+      "location": "s-slop",
+      "message": "proselint misc.greylist: Use of 'utilize'. Do you know anyone who needs to utilize the word utilize?"
+    },
+    {
+      "check_id": "PROSE-SLOP-HIT",
+      "status": "warn",
+      "category": "prose",
+      "location": "deck",
+      "message": "slop-guard slop_word: 'delve'.",
+      "evidence": "...ortant to note that we must delve into the landscape and uti..."
+    },
+    {
+      "check_id": "PROSE-SLOP-HIT",
+      "status": "warn",
+      "category": "prose",
+      "location": "deck",
+      "message": "slop-guard slop_word: 'holistic'.",
+      "evidence": "...amless paradigm to unlock holistic synergies.  It's importan..."
+    },
+    {
+      "check_id": "PROSE-SLOP-HIT",
+      "status": "warn",
+      "category": "prose",
+      "location": "deck",
+      "message": "slop-guard slop_word: 'landscape'.",
+      "evidence": "...at we must delve into the landscape and utilize robust solut..."
+    },
+    {
+      "check_id": "PROSE-SLOP-HIT",
+      "status": "warn",
+      "category": "prose",
+      "location": "deck",
+      "message": "slop-guard slop_word: 'leverage'.",
+      "evidence": "... 95 percent, not 100.  We leverage a seamless paradigm to un..."
+    },
+    {
+      "check_id": "PROSE-SLOP-HIT",
+      "status": "warn",
+      "category": "prose",
+      "location": "deck",
+      "message": "slop-guard slop_word: 'paradigm'.",
+      "evidence": "....  We leverage a seamless paradigm to unlock holistic synerg..."
+    },
+    {
+      "check_id": "PROSE-SLOP-HIT",
+      "status": "warn",
+      "category": "prose",
+      "location": "deck",
+      "message": "slop-guard slop_word: 'robust'.",
+      "evidence": "... the landscape and utilize robust solutions in order to empo..."
+    },
+    {
+      "check_id": "PROSE-SLOP-HIT",
+      "status": "warn",
+      "category": "prose",
+      "location": "deck",
+      "message": "slop-guard slop_word: 'seamless'.",
+      "evidence": "..., not 100.  We leverage a seamless paradigm to unlock holist..."
+    },
+    {
+      "check_id": "PROSE-SLOP-HIT",
+      "status": "warn",
+      "category": "prose",
+      "location": "deck",
+      "message": "slop-guard slop_word: 'unlock'.",
+      "evidence": "...age a seamless paradigm to unlock holistic synergies.  It's ..."
+    },
+    {
+      "check_id": "PROSE-VAGUE",
+      "status": "warn",
+      "category": "prose",
+      "location": "s-slop bullet 2",
+      "message": "Replace 'significant' with the number and the unit.",
+      "fix": "Put the quantity and the unit in the same sentence.",
+      "evidence": "Savings are expected by the finance team and the upside is significant without a figure attached to this claim in the current draft."
+    },
+    {
+      "check_id": "STRUCT-MECE",
+      "status": "warn",
+      "category": "structure",
+      "location": "situation/complication",
+      "message": "Section intents overlap (Jaccard 0.71). Separate what each section is allowed to argue.",
+      "evidence": "'Explain the cost gap versus peers' vs 'Explain the cost gap versus peers and why it persists'"
+    }
+  ],
+  "details": {
+    "base_outcome": 64512000.000000015,
+    "tornado": [
+      {
+        "input": "cts",
+        "low": 32.0,
+        "high": 52.0,
+        "low_outcome": 120960000.00000003,
+        "high_outcome": 40320000.00000001,
+        "swing": 80640000.00000003
+      },
+      {
+        "input": "arpu",
+        "low": 55.0,
+        "high": 70.0,
+        "low_outcome": 36288000.00000001,
+        "high_outcome": 96768000.00000003,
+        "swing": 60480000.00000002
+      },
+      {
+        "input": "takeup",
+        "low": 0.18,
+        "high": 0.36,
+        "low_outcome": 41472000.0,
+        "high_outcome": 82944000.0,
+        "swing": 41472000.0
+      },
+      {
+        "input": "homes_passed",
+        "low": 1000000.0,
+        "high": 1400000.0,
+        "low_outcome": 53760000.0,
+        "high_outcome": 75264000.00000001,
+        "swing": 21504000.000000015
+      }
+    ],
+    "break_even": {
+      "solve_for": "takeup",
+      "target": 70000000.0,
+      "value": 0.3038194444444444,
+      "base_input": 0.28,
+      "base_outcome": 64512000.000000015
+    },
+    "payback_years": 6.510416666666665,
+    "monte_carlo": {
+      "n": 2000,
+      "seed": 0,
+      "p10": 45180848.26408377,
+      "p50": 73288617.39882559,
+      "p90": 107734138.02223013,
+      "mean": 75230101.24830443,
+      "success_rate": 0.7105,
+      "success_threshold": 60000000.0
+    }
+  }
+}

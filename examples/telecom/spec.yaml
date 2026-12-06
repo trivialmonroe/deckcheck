@@ -1,0 +1,490 @@
+# Fictional fiber business case for a telecom planning team.
+# Every figure is invented. The example is fictional and not any real carrier's data.
+meta:
+  title: Northline fiber densification
+  author: Network Planning
+  date: "2026-03-01"
+  audience: Associate director, network planning, and staff
+  classification: Internal — fictional
+  template: template.pptx
+storyline:
+  governing_thought: Fiber densification pays back only if take-up clears 30 percent, and the base plan misses that bar.
+  sections:
+    - id: answer
+      title: The answer
+      intent: Give the decision before the detail
+    - id: situation
+      title: The cost gap
+      intent: Explain the cost gap versus peers
+    - id: complication
+      title: The bridge
+      intent: Explain the cost gap versus peers and why it persists
+    - id: resolution
+      title: The decision
+      intent: State what the team should approve
+    - id: appendix
+      title: Appendix
+      intent: Record sources methods and the sensitivity
+evidence:
+  - {tag: EV-CTS, source: Northline cost study FY25 (fictional), locator: "p. 4", date: "2025-11-01"}
+  - {tag: EV-PEER, source: Fictional peer median from public reports, locator: "table 2", date: "2025-09-01"}
+  - {tag: EV-ARPU, source: Northline revenue plan FY26 (fictional), date: "2026-01-15"}
+  - {tag: EV-TAKEUP, source: Three-metro trial design (fictional), date: "2026-02-01"}
+  - {tag: EV-HOMES, source: Footprint file FY26 (fictional), date: "2026-01-10"}
+  - {tag: EV-CAPEX, source: Build estimate FY26 (fictional), date: "2026-02-12"}
+  - {tag: EV-CHURN, source: Retention dashboard (fictional), date: "2026-01-31"}
+  - {tag: EV-WACC, source: Treasury planning rate (fictional), date: "2026-01-05"}
+  - {tag: EV-PILOT, source: Steering note (fictional), date: "2026-02-20"}
+  - {tag: EV-WHOLESALE, source: Wholesale contract file (fictional), date: "2025-12-01"}
+  - {tag: EV-MODEL, source: Deckcheck one-way run on this spec, date: "2026-03-01"}
+assumptions:
+  - id: pilot_months
+    name: Pilot length
+    value: 12
+    unit: month
+    source: Steering note (fictional)
+    evidence_tag: EV-PILOT
+metrics:
+  - id: cts
+    name: Cost to serve
+    value: 46
+    unit: USD/line/month
+    segment: consumer
+    period: FY26
+    source: Northline cost study FY25 (fictional)
+    evidence_tag: EV-CTS
+    benchmark_key: cost_to_serve
+    require_benchmark: true
+  - id: peer_cts
+    name: Peer cost to serve
+    value: 28
+    unit: USD/line/month
+    segment: consumer
+    period: FY26
+    source: Fictional peer median from public reports
+    evidence_tag: EV-PEER
+    benchmark_key: cost_to_serve
+    require_benchmark: true
+  - id: arpu
+    name: Blended ARPU
+    value: 62
+    unit: USD/line/month
+    segment: consumer
+    period: FY26
+    source: Northline revenue plan FY26 (fictional)
+    evidence_tag: EV-ARPU
+    benchmark_key: arpu
+    require_benchmark: true
+  - id: takeup
+    name: Fiber take-up
+    value: 0.28
+    unit: fraction
+    segment: fiber
+    period: year 2
+    source: Three-metro trial design (fictional)
+    evidence_tag: EV-TAKEUP
+    benchmark_key: takeup
+    require_benchmark: true
+  - id: homes_passed
+    name: Homes passed
+    value: 1200000
+    unit: home
+    segment: fiber
+    period: FY26
+    source: Footprint file FY26 (fictional)
+    evidence_tag: EV-HOMES
+  - id: capex
+    name: Build capex
+    value: 420000000
+    unit: USD
+    segment: fiber
+    period: FY26-FY28
+    source: Build estimate FY26 (fictional)
+    evidence_tag: EV-CAPEX
+  - id: capex_per_home
+    name: Capex per home passed
+    value: 350
+    unit: USD/home
+    segment: fiber
+    period: FY26
+    source: Build estimate FY26 (fictional)
+    evidence_tag: EV-CAPEX
+    benchmark_key: capex_per_home
+    require_benchmark: true
+  - id: churn
+    name: Monthly churn
+    value: 1.1
+    unit: percent/month
+    segment: consumer
+    period: FY26
+    source: Retention dashboard (fictional)
+    evidence_tag: EV-CHURN
+    benchmark_key: churn
+    require_benchmark: true
+  - id: wacc
+    name: Planning WACC
+    value: 0.08
+    unit: fraction
+    segment: corporate
+    period: FY26
+    source: Treasury planning rate (fictional)
+    evidence_tag: EV-WACC
+    benchmark_key: wacc
+    require_benchmark: true
+bridges:
+  - id: cts_bridge
+    start_value: 46
+    end_value: 26
+    unit: USD/line/month
+    tolerance: 0.5
+    slide_id: s-bridge
+    source: Northline cost study FY25 (fictional)
+    evidence_tag: EV-CTS
+    steps:
+      - {label: Labor, delta: -6}
+      - {label: Fiber mix, delta: -8}
+      - {label: Vendor rates, delta: -4}
+  - id: headcount
+    start_value: 100
+    end_value: 50
+    unit: people
+    tolerance: 0.01
+    source: Staffing bridge (fictional)
+    evidence_tag: EV-CTS
+    steps:
+      - {label: Retirements, delta: -20}
+      - {label: Transfers, delta: -30}
+percent_groups:
+  - id: capex_mix
+    expected_total: 100
+    tolerance: 0.1
+    unit: percent
+    slide_id: s-mix
+    source: Build estimate FY26 (fictional)
+    evidence_tag: EV-CAPEX
+    items:
+      - {label: Access, value: 45}
+      - {label: Transport, value: 30}
+      - {label: IT, value: 20}
+  - id: steady_mix
+    expected_total: 100
+    tolerance: 0.1
+    unit: percent
+    slide_id: s-mix-ok
+    source: Steady-state allocation (fictional)
+    evidence_tag: EV-CAPEX
+    items:
+      - {label: Access, value: 50}
+      - {label: Transport, value: 30}
+      - {label: IT, value: 20}
+model:
+  outcome: annual_contribution
+  formula: homes_passed * takeup * (arpu - cts) * 12
+  capex: 420000000
+  capex_unit: USD
+  capex_metric: capex
+  solve_for: takeup
+  target: 70000000
+  payback_warn_years: 4
+  payback_fail_years: 6
+  monte_carlo_n: 2000
+  seed: 0
+  success_threshold: 60000000
+  inputs:
+    homes_passed: {value: 1200000, unit: home, low: 1000000, high: 1400000}
+    takeup: {value: 0.28, unit: fraction, low: 0.18, high: 0.36}
+    arpu: {value: 62, unit: USD/line/month, low: 55, high: 70}
+    cts: {value: 46, unit: USD/line/month, low: 32, high: 52}
+ledger:
+  - id: cond-takeup
+    statement: Take-up reaches 28 percent of homes passed by month 24.
+    load_bearing: true
+    confidence: 0.35
+    evidence_tag: EV-TAKEUP
+    test: The three-metro trial shows at least 22 percent by month 12.
+    killer: true
+    input_key: takeup
+  - id: cond-arpu
+    statement: Blended ARPU stays at or above $55 per line per month.
+    load_bearing: true
+    confidence: 0.75
+    evidence_tag: EV-ARPU
+    test: The price test holds ARPU within $4 of plan after two quarters.
+    killer: false
+    input_key: arpu
+  - id: cond-cts
+    statement: Cost to serve is the input that moves contribution the most.
+    load_bearing: true
+    confidence: 0.7
+    evidence_tag: EV-CTS
+    test: Rebuild the one-way table after the cost study refresh.
+    killer: false
+    input_key: cts
+  - id: cond-churn
+    statement: Monthly churn stays near 1.1 percent.
+    load_bearing: true
+    confidence: 0.8
+    evidence_tag: EV-CHURN
+    test: Retention dashboard stays inside 0.9 to 1.3 percent for two quarters.
+    killer: false
+  - id: cond-orphan
+    statement: Wholesale dark-fiber rates stay flat through FY27.
+    load_bearing: true
+    confidence: 0.6
+    evidence_tag: EV-WHOLESALE
+    test: The Q2 contract renewal prices within 3 percent of the current rate.
+    killer: false
+benchmarks_file: benchmarks.yaml
+prior_specs:
+  - path: prior.yaml
+    label: FY25 plan
+table_schemas:
+  build_costs:
+    columns:
+      market: {type: str}
+      homes_passed: {type: int, min: 1}
+      capex_usd: {type: float, min: 0}
+      takeup: {type: float, min: 0, max: 1}
+      year: {type: int, min: 2020, max: 2035}
+data_tables:
+  - id: builds
+    path: data/builds.csv
+    schema: build_costs
+  - id: pilot
+    path: data/pilot.csv
+    schema: build_costs
+slides:
+  - id: s-title
+    layout: title
+    action_title: Northline fiber densification
+    subtitle: FY26 investment readout for network planning leadership
+  - id: s-summary
+    layout: summary
+    section: answer
+    action_title: The plan misses a six-year payback unless take-up rises above 30 percent.
+    bullets:
+      - Base contribution is $64.5 million a year on $420 million of capex.
+      - Break-even take-up is about 30 percent against a 28 percent base.
+      - text: The killer assumption is still unproven.
+        metric_refs: [takeup]
+    sources:
+      - label: Northline planning model FY26 (fictional)
+        date: "2026-03-01"
+    relies_on:
+      metrics: [takeup, capex, arpu, cts]
+      assumptions: [pilot_months]
+    claims:
+      - id: c-summary
+        text: The base case misses a six-year payback.
+        evidence_tags: [EV-MODEL]
+        ledger_ids: [cond-takeup]
+        metric_refs: [takeup, capex]
+  - id: s-sec-sit
+    layout: section
+    section: situation
+    action_title: The cost gap
+    subtitle: Where the run-rate sits against the published band
+  - id: s-gap
+    layout: bullets
+    section: situation
+    action_title: Peer cost to serve is $18 per line below our run-rate.
+    bullets:
+      - text: Our fully loaded cost to serve is $46 per line per month.
+        metric_refs: [cts]
+      - text: The peer median is $28 per line per month.
+        metric_refs: [peer_cts]
+      - The stored band for this segment runs from $22 to $40.
+    sources:
+      - label: Northline cost study FY25 (fictional)
+        date: "2025-11-01"
+      - label: Fictional peer median from public reports
+        date: "2025-09-01"
+    relies_on:
+      metrics: [cts, peer_cts]
+    claims:
+      - id: c-gap
+        text: The peer gap is $18 per line per month.
+        evidence_tags: [EV-CTS, EV-PEER]
+        ledger_ids: [cond-cts]
+        metric_refs: [cts, peer_cts]
+  - id: s-chart
+    layout: chart
+    section: situation
+    action_title: Our $46 run-rate sits above the $22 to $40 benchmark band.
+    chart:
+      kind: column
+      unit: USD/line/month
+      categories: [Northline, Peer median, Band low, Band high]
+      series:
+        - name: Cost to serve
+          values: [46, 28, 22, 40]
+          unit: USD/line/month
+    sources:
+      - Northline cost study FY25 (fictional)
+    relies_on:
+      metrics: [cts, peer_cts]
+    claims:
+      - id: c-band
+        text: Northline sits above the benchmark band.
+        evidence_tags: [EV-CTS]
+        ledger_ids: [cond-cts]
+        metric_refs: [cts]
+  - id: s-sec-comp
+    layout: section
+    section: complication
+    action_title: The bridge
+    subtitle: The picture and the arithmetic do not agree
+  - id: s-bridge
+    layout: chart
+    section: complication
+    action_title: The bridge does not land on the stated $26 target.
+    chart:
+      kind: waterfall
+      unit: USD/line/month
+      categories: ["FY26 run-rate", Labor, "Fiber mix", "Vendor rates", "FY28 target"]
+      waterfall_totals: [true, false, false, false, true]
+      series:
+        - name: Cost to serve
+          values: [46, -6, -8, -4, 26]
+    sources:
+      - Northline cost study FY25 (fictional)
+    relies_on:
+      metrics: [cts]
+    claims:
+      - id: c-bridge
+        text: The stated end point does not equal the steps.
+        evidence_tags: [EV-CTS]
+        ledger_ids: [cond-cts]
+        metric_refs: [cts]
+  - id: s-mix
+    layout: table
+    section: complication
+    action_title: The investment mix sums to 95 percent, not 100.
+    table:
+      unit: percent
+      columns: [Bucket, Share]
+      rows:
+        - [Access, 45]
+        - [Transport, 30]
+        - [IT, 20]
+    sources:
+      - Build estimate FY26 (fictional)
+    relies_on:
+      metrics: [capex]
+    claims:
+      - id: c-mix
+        text: The capex mix is short of 100 percent.
+        evidence_tags: [EV-CAPEX]
+        ledger_ids: [cond-cts]
+        metric_refs: [capex]
+  - id: s-slop
+    layout: bullets
+    section: complication
+    action_title: We leverage a seamless paradigm to unlock holistic synergies.
+    bullets:
+      - It's important to note that we must delve into the landscape and utilize robust solutions in order to empower stakeholders.
+      - Savings are expected by the finance team and the upside is significant without a figure attached to this claim in the current draft.
+    sources: []
+  - id: s-overview
+    layout: bullets
+    section: complication
+    action_title: Market overview
+    bullets:
+      - This title is a topic label and does not state a takeaway.
+  - id: s-two
+    layout: bullets
+    section: complication
+    action_title: Densify fiber in the top metros. Fund it from the copper harvest.
+    bullets:
+      - Unscoped vendor credits could add $12 million.
+    claims:
+      - id: c-upside
+        text: Upside of $12 million
+        evidence_tags: []
+        ledger_ids: []
+  - id: s-sec-res
+    layout: section
+    section: resolution
+    action_title: The decision
+    subtitle: What the associate director is being asked to approve
+  - id: s-ask
+    layout: bullets
+    section: resolution
+    action_title: Approve only a pilot until take-up evidence clears the killer test.
+    bullets:
+      - text: Monthly churn stays at 1.1 percent and sits inside an old band.
+        metric_refs: [churn]
+      - Do not release the full $420 million until the trial reports.
+    sources:
+      - label: Retention dashboard (fictional)
+        date: "2026-01-31"
+      - label: Steering note (fictional)
+        date: "2026-02-20"
+    relies_on:
+      metrics: [churn, capex, takeup]
+      assumptions: [pilot_months]
+    claims:
+      - id: c-ask
+        text: Fund a pilot, not the full build, until take-up is tested.
+        evidence_tags: [EV-TAKEUP, EV-CHURN]
+        ledger_ids: [cond-takeup, cond-churn]
+        metric_refs: [takeup, churn, capex]
+  - id: s-sec-app
+    layout: section
+    section: appendix
+    action_title: Appendix
+    subtitle: Sensitivity, a mix that does reconcile, and methods
+  - id: s-tornado
+    layout: chart
+    section: appendix
+    action_title: Cost to serve moves annual contribution more than take-up does.
+    chart:
+      kind: column
+      unit: USD million
+      categories: ["CTS low", "CTS high", "ARPU low", "ARPU high", "Take-up low", "Take-up high"]
+      series:
+        - name: Annual contribution
+          values: [121.0, 40.3, 36.3, 96.8, 41.5, 82.9]
+          unit: USD million
+    sources:
+      - Deckcheck one-way run on this spec (fictional case)
+    relies_on:
+      metrics: [cts, arpu, takeup, homes_passed]
+    claims:
+      - id: c-tornado
+        text: Cost to serve is the widest swing in the one-way table.
+        evidence_tags: [EV-MODEL, EV-CTS]
+        ledger_ids: [cond-cts, cond-arpu]
+        metric_refs: [cts, arpu, takeup]
+  - id: s-mix-ok
+    layout: table
+    section: appendix
+    action_title: The steady-state mix sums to 100 percent.
+    table:
+      unit: percent
+      columns: [Bucket, Share]
+      rows:
+        - [Access, 50]
+        - [Transport, 30]
+        - [IT, 20]
+    sources:
+      - Steady-state allocation (fictional)
+    relies_on:
+      metrics: [capex]
+    claims:
+      - id: c-mix-ok
+        text: The steady-state mix reconciles to 100 percent.
+        evidence_tags: [EV-CAPEX]
+        ledger_ids: [cond-cts]
+        metric_refs: [capex]
+  - id: s-methods
+    layout: appendix
+    section: appendix
+    narrative: false
+    action_title: Sources and methods
+    bullets:
+      - Every cited constant carries an evidence tag in the spec.
+      - Benchmarks are a fictional composite, not a carrier's private data.
+      - The model is annual contribution equals homes times take-up times margin times twelve.
+    sources:
+      - This spec and its benchmark file

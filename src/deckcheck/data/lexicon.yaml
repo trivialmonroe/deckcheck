@@ -1,0 +1,216 @@
+# Default prose lexicon. A user file replaces any category it includes
+# and leaves the others in place. Patterns are case-insensitive.
+limits:
+  max_bullet_words: 22
+  warn_bullet_words: 16
+  max_title_words: 28
+  warn_title_words: 22
+  readability_warn_grade: 13
+  readability_fail_grade: 16
+  min_words_for_readability: 40
+
+llm_isms:
+  - pattern: '\bdelve(?:s|d)?\b'
+    message: "Replace 'delve' with a plain verb such as 'examine' or 'review'."
+    replacement: examine
+    autofix: true
+    severity: fail
+  - pattern: '\btapestry\b'
+    message: "Delete the metaphor and name the thing."
+    severity: fail
+  - pattern: '\bit(?:''|’)s important to note that\b'
+    message: "Delete the throat-clearing and start at the fact."
+    replacement: ""
+    autofix: true
+    severity: fail
+  - pattern: '\bit(?:''|’)s worth noting that\b'
+    message: "Delete the throat-clearing and start at the fact."
+    replacement: ""
+    autofix: true
+    severity: fail
+  - pattern: '\bin today(?:''|’)s\b'
+    message: "Cut the preamble and start at the fact."
+    severity: fail
+  - pattern: '\butilize[sd]?\b'
+    message: "Use 'use'."
+    replacement: use
+    autofix: true
+    severity: fail
+  - pattern: '\bseamless(?:ly)?\b'
+    message: "Name what actually joins, or delete the word."
+    severity: fail
+  - pattern: '\bcutting[- ]edge\b'
+    message: "Say what is new in operational terms."
+    severity: fail
+  - pattern: '\bunlock(?:s|ed|ing)?\b'
+    message: "Say what changes: cost, revenue, time, or risk."
+    severity: fail
+  - pattern: '\bempower(?:s|ed|ing)?\b'
+    message: "Name the decision the team can now make."
+    severity: fail
+  - pattern: '\bholistic(?:ally)?\b'
+    message: "Name the parts instead of calling them holistic."
+    severity: fail
+  - pattern: '\bparadigm(?:s)?\b'
+    message: "Name the shift in one concrete noun."
+    severity: fail
+  - pattern: '\bgroundbreaking\b'
+    message: "Say what changed and by how much."
+    severity: fail
+  - pattern: '\bmultifaceted\b'
+    message: "List the facets or pick the one that matters."
+    severity: fail
+  - pattern: '\bgame[- ]changer\b'
+    message: "State the decision this number changes."
+    severity: fail
+  - pattern: '\bnestled\b'
+    message: "Delete the travel-writing verb."
+    severity: fail
+  - pattern: '\brealm\b'
+    message: "Name the market, system, or team."
+    severity: fail
+  - pattern: '\bshowcase(?:s|d)?\b'
+    message: "Say what the exhibit proves."
+    severity: warn
+  - pattern: '\bfoster(?:s|ed|ing)?\b'
+    message: "Name the behavior or the metric that moves."
+    severity: warn
+  - pattern: '\bdeep dive\b'
+    message: "Say 'review' or name the analysis."
+    replacement: review
+    autofix: true
+    severity: warn
+  - pattern: '\bgoing forward\b'
+    message: "Say 'next' or give a date."
+    replacement: next
+    autofix: true
+    severity: warn
+  - pattern: '\bat the end of the day\b'
+    message: "Delete the filler."
+    replacement: ""
+    autofix: true
+    severity: warn
+  - pattern: '\bcircle back\b'
+    message: "Say who decides and when."
+    severity: warn
+  - pattern: '\bmove the needle\b'
+    message: "State the metric and the delta."
+    severity: fail
+  - pattern: '\blow[- ]hanging fruit\b'
+    message: "Name the action and the value."
+    severity: warn
+
+fillers:
+  - pattern: '\bin order to\b'
+    message: "Use 'to'."
+    replacement: to
+    autofix: true
+    severity: warn
+  - pattern: '\bdue to the fact that\b'
+    message: "Use 'because'."
+    replacement: because
+    autofix: true
+    severity: warn
+  - pattern: '\ba total of\b'
+    message: "Delete 'a total of' and keep the number."
+    replacement: ""
+    autofix: true
+    severity: warn
+  - pattern: '\bvery\b'
+    message: "Delete 'very' or replace it with a number."
+    replacement: ""
+    autofix: true
+    severity: warn
+  - pattern: '\breally\b'
+    message: "Delete 'really'."
+    replacement: ""
+    autofix: true
+    severity: warn
+  - pattern: '\bjust\b'
+    message: "Delete 'just' unless it means 'only' and the number is present."
+    severity: warn
+
+hedges:
+  - pattern: '\bcould possibly\b'
+    message: "Keep one: 'could' or 'possibly'."
+    replacement: could
+    autofix: true
+    severity: warn
+  - pattern: '\bmight potentially\b'
+    message: "Keep one: 'might' or 'potentially'."
+    replacement: might
+    autofix: true
+    severity: warn
+  - pattern: '\bmay potentially\b'
+    message: "Keep one: 'may' or 'potentially'."
+    replacement: may
+    autofix: true
+    severity: warn
+  - pattern: '\bit seems that\b'
+    message: "State the evidence, or say who is unsure."
+    severity: warn
+  - pattern: '\bit is believed that\b'
+    message: "Name who believes it and what would change their mind."
+    severity: warn
+
+buzzwords:
+  - pattern: '\bsynerg(?:y|ies|istic)\b'
+    message: "Name the cost or revenue effect in units."
+    severity: fail
+  - pattern: '\bleverage[sd]?\b'
+    message: "If you mean 'use', say 'use'. If you mean operating leverage, say that."
+    severity: fail
+  - pattern: '\brobust(?:ly)?\b'
+    message: "'Robust' is hiding the standard: uptime, error rate, or sample size."
+    severity: warn
+  - pattern: '\bbest[- ]in[- ]class\b'
+    message: "Name the peer and the metric."
+    severity: fail
+  - pattern: '\bworld[- ]class\b'
+    message: "Name the peer and the metric."
+    severity: warn
+  - pattern: '\bvalue[- ]add\b'
+    message: "Say what the customer pays for that they did not pay for before."
+    severity: warn
+
+vague_quantifiers:
+  - pattern: '\bsignificant(?:ly)?\b'
+    message: "Replace 'significant' with the number and the unit."
+  - pattern: '\bsubstantial(?:ly)?\b'
+    message: "Replace 'substantial' with the number and the unit."
+  - pattern: '\bmeaningful(?:ly)?\b'
+    message: "Replace 'meaningful' with the threshold that would change the decision."
+  - pattern: '\bnumerous\b'
+    message: "Give the count."
+  - pattern: '\bseveral\b'
+    message: "Give the count."
+  - pattern: '\bmany\b'
+    message: "Give the count."
+  - pattern: '\ba number of\b'
+    message: "Give the count."
+  - pattern: '\bvarious\b'
+    message: "Name the set."
+
+passive_participles:
+  - expected
+  - required
+  - identified
+  - reduced
+  - driven
+  - assumed
+  - estimated
+  - managed
+  - delivered
+  - proposed
+  - approved
+  - recommended
+  - calculated
+  - supported
+  - achieved
+  - observed
+  - determined
+  - considered
+  - made
+  - given
+  - taken
+  - shown

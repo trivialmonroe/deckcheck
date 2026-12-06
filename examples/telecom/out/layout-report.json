@@ -1,0 +1,52 @@
+{
+  "tool": "deckcheck",
+  "version": "0.1.0",
+  "target": "examples/telecom/bad_layout.pptx",
+  "status": "fail",
+  "prose_score": 100,
+  "prose_band": "clean",
+  "counts": {
+    "pass": 3,
+    "warn": 0,
+    "fail": 4
+  },
+  "failures": [
+    {
+      "check_id": "LAYOUT-COLLISION",
+      "status": "fail",
+      "category": "layout",
+      "location": "slide 1",
+      "message": "Text frames 'TextBox 2' and 'TextBox 3' overlap.",
+      "fix": "Separate the frames so each message has its own box."
+    },
+    {
+      "check_id": "LAYOUT-FONT",
+      "status": "fail",
+      "category": "layout",
+      "location": "slide 1",
+      "message": "Body text is 8 pt, below the 12 pt minimum.",
+      "fix": "Set the body font to at least 12 pt.",
+      "evidence": "This sentence is far too long for a one-inch box and will spill out of the frame"
+    },
+    {
+      "check_id": "LAYOUT-OFFSLIDE",
+      "status": "fail",
+      "category": "layout",
+      "location": "slide 1",
+      "message": "Text frame 'TextBox 4' extends past the slide edge.",
+      "fix": "Move the frame inside the margins.",
+      "evidence": "This box is off the slide."
+    },
+    {
+      "check_id": "LAYOUT-OVERFLOW",
+      "status": "fail",
+      "category": "layout",
+      "location": "slide 1",
+      "message": "Text in 'TextBox 1' needs about 0.80 in and the frame is 0.25 in.",
+      "fix": "Shorten the copy or make the frame taller.",
+      "evidence": "This sentence is far too long for a one-inch box and will spill out of the frame"
+    }
+  ],
+  "warnings": [],
+  "details": {}
+}

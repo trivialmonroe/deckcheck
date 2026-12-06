@@ -1,0 +1,1310 @@
+{
+  "tool": "deckcheck",
+  "version": "0.1.0",
+  "target": "examples/telecom/spec.yaml",
+  "status": "fail",
+  "prose_score": 25,
+  "prose_band": "rewrite",
+  "counts": {
+    "pass": 117,
+    "warn": 17,
+    "fail": 27
+  },
+  "failures": [
+    {
+      "check_id": "BENCH-RANGE",
+      "status": "fail",
+      "category": "analysis",
+      "location": "cts",
+      "message": "Cost to serve is outside the benchmark band (46 USD/line/month vs 22\u201340).",
+      "fix": "Explain the gap on the slide or correct the number.",
+      "evidence": "46 USD/line/month = 46 USD/line/month; band 22 to 40 (typical 32); source: Fictional composite of published access-cost ranges; captured 2025-06-01"
+    },
+    {
+      "check_id": "BRIDGE-SUM",
+      "status": "fail",
+      "category": "analysis",
+      "location": "s-bridge",
+      "message": "Bridge 'cts_bridge' does not reconcile: 46 + steps = 28, stated end is 26.",
+      "fix": "Correct the end point or one of the steps before the slide is shown.",
+      "evidence": "USD/line/month"
+    },
+    {
+      "check_id": "CLAIM-COVERAGE",
+      "status": "fail",
+      "category": "analysis",
+      "location": "s-two c-upside",
+      "message": "Claim 'Upside of $12 million' has no evidence tag and no ledger condition.",
+      "fix": "Attach an evidence tag from the catalog and a WWHTBT condition."
+    },
+    {
+      "check_id": "LEDGER-ORPHAN",
+      "status": "fail",
+      "category": "analysis",
+      "location": "cond-orphan",
+      "message": "Load-bearing condition is not cited by any slide: Wholesale dark-fiber rates stay flat through FY27.",
+      "fix": "Put the condition on the slide that depends on it, or drop it from the ledger."
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "fail",
+      "category": "structure",
+      "location": "s-two",
+      "message": "Numbers on the slide have no source.",
+      "fix": "Add a source with a label and a date.",
+      "evidence": "$12 million"
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "fail",
+      "category": "structure",
+      "location": "slide 11",
+      "message": "Rendered slide has numbers and no source footer.",
+      "fix": "Add a footer that starts with 'Source:'.",
+      "evidence": "$12 million"
+    },
+    {
+      "check_id": "PAYBACK",
+      "status": "fail",
+      "category": "analysis",
+      "location": "annual_contribution",
+      "message": "Payback at the base case is 6.51 years on capex 420.00 million.",
+      "fix": "Lower capex or raise the annual contribution before this goes to the committee.",
+      "evidence": "warn>4.0 fail>6.0"
+    },
+    {
+      "check_id": "PCT-SUM",
+      "status": "fail",
+      "category": "analysis",
+      "location": "s-mix",
+      "message": "'capex_mix' sums to 95 percent, not 100 (tolerance 0.1).",
+      "fix": "Find the missing slice or change the stated total."
+    },
+    {
+      "check_id": "PRIOR-DRIFT",
+      "status": "fail",
+      "category": "analysis",
+      "location": "cts",
+      "message": "Cost to serve moved 12.2% from 'FY25 plan', past the 5.0% tolerance.",
+      "fix": "Call out the change in the action title, or restore the prior number.",
+      "evidence": "now 46 USD/line/month; prior 41 USD/line/month (41 USD/line/month) in 'FY25 plan'"
+    },
+    {
+      "check_id": "PROSE-BUZZ",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop title",
+      "message": "If you mean 'use', say 'use'. If you mean operating leverage, say that. Found 'leverage'.",
+      "evidence": "leverage"
+    },
+    {
+      "check_id": "PROSE-BUZZ",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop title",
+      "message": "Name the cost or revenue effect in units. Found 'synergies'.",
+      "evidence": "synergies"
+    },
+    {
+      "check_id": "PROSE-LENGTH",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop bullet 2",
+      "message": "Bullet is 23 words (warn over 16, fail over 22).",
+      "fix": "Cut it to one idea, or move the rest into the appendix."
+    },
+    {
+      "check_id": "PROSE-LLM",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop bullet 1",
+      "message": "Delete the throat-clearing and start at the fact. Found 'It's important to note that'.",
+      "fix": "Delete this phrase.",
+      "evidence": "It's important to note that"
+    },
+    {
+      "check_id": "PROSE-LLM",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop bullet 1",
+      "message": "Name the decision the team can now make. Found 'empower'.",
+      "evidence": "empower"
+    },
+    {
+      "check_id": "PROSE-LLM",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop bullet 1",
+      "message": "Replace 'delve' with a plain verb such as 'examine' or 'review'. Found 'delve'.",
+      "fix": "Replace with 'examine'.",
+      "evidence": "delve"
+    },
+    {
+      "check_id": "PROSE-LLM",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop bullet 1",
+      "message": "Use 'use'. Found 'utilize'.",
+      "fix": "Replace with 'use'.",
+      "evidence": "utilize"
+    },
+    {
+      "check_id": "PROSE-LLM",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop title",
+      "message": "Name the parts instead of calling them holistic. Found 'holistic'.",
+      "evidence": "holistic"
+    },
+    {
+      "check_id": "PROSE-LLM",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop title",
+      "message": "Name the shift in one concrete noun. Found 'paradigm'.",
+      "evidence": "paradigm"
+    },
+    {
+      "check_id": "PROSE-LLM",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop title",
+      "message": "Name what actually joins, or delete the word. Found 'seamless'.",
+      "evidence": "seamless"
+    },
+    {
+      "check_id": "PROSE-LLM",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop title",
+      "message": "Say what changes: cost, revenue, time, or risk. Found 'unlock'.",
+      "evidence": "unlock"
+    },
+    {
+      "check_id": "PROSE-SLOP",
+      "status": "fail",
+      "category": "prose",
+      "location": "deck",
+      "message": "slop-guard score 5/100 (saturated).",
+      "fix": "Replace 'leverage' with the specific action, result, or evidence. Cut 'seamless' unless you can name the concrete property, metric, or consequence. Replace 'paradigm' with the concrete object, event, or claim.",
+      "evidence": "words=354"
+    },
+    {
+      "check_id": "PROSE-SLOP",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-slop",
+      "message": "slop-guard score 0/100 (saturated).",
+      "fix": "Replace 'leverage' with the specific action, result, or evidence. Cut 'seamless' unless you can name the concrete property, metric, or consequence. Replace 'paradigm' with the concrete object, event, or claim.",
+      "evidence": "words=52"
+    },
+    {
+      "check_id": "STRUCT-ONE",
+      "status": "fail",
+      "category": "structure",
+      "location": "s-two",
+      "message": "The title carries more than one sentence. Split the slide.",
+      "fix": "Keep one takeaway in the title and move the second to its own slide.",
+      "evidence": "Densify fiber in the top metros. Fund it from the copper harvest."
+    },
+    {
+      "check_id": "STRUCT-TITLE",
+      "status": "fail",
+      "category": "structure",
+      "location": "s-overview",
+      "message": "Title reads as a topic label: 'Market overview'.",
+      "fix": "Rewrite it as one sentence with a verb that states the takeaway."
+    },
+    {
+      "check_id": "TABLE-SCHEMA",
+      "status": "fail",
+      "category": "analysis",
+      "location": "builds",
+      "message": "Row 3 column 'takeup' failed less_than_or_equal_to(1.0): 1.4.",
+      "fix": "Fix the cell or tighten the story so the table matches the schema.",
+      "evidence": "column=takeup check=less_than_or_equal_to(1.0)"
+    },
+    {
+      "check_id": "WWHTBT-BASE",
+      "status": "fail",
+      "category": "analysis",
+      "location": "takeup",
+      "message": "Base annual_contribution is 64.51 million, below the hurdle 70.00 million. Break-even takeup is 0.3038 versus the base 0.28.",
+      "fix": "Do not take the case at the base. Show the break-even on the slide."
+    },
+    {
+      "check_id": "WWHTBT-KILLER",
+      "status": "fail",
+      "category": "analysis",
+      "location": "cond-takeup",
+      "message": "Killer condition confidence is 0.35. Below 0.5 the case should not go forward on this belief.",
+      "fix": "The three-metro trial shows at least 22 percent by month 12.",
+      "evidence": "Take-up reaches 28 percent of homes passed by month 24."
+    }
+  ],
+  "warnings": [
+    {
+      "check_id": "BENCH-MISSING",
+      "status": "warn",
+      "category": "analysis",
+      "location": "wacc",
+      "message": "No benchmark is stored for 'wacc' in segment 'corporate'.",
+      "fix": "Import a range before this number is used in a decision."
+    },
+    {
+      "check_id": "BENCH-STALE",
+      "status": "warn",
+      "category": "analysis",
+      "location": "churn",
+      "message": "Benchmark for 'churn' was captured 2022-01-01, 1520 days before 2026-03-01.",
+      "fix": "Refresh the range or label the slide as using an old band.",
+      "evidence": "Fictional churn band captured for a prior planning cycle"
+    },
+    {
+      "check_id": "PROSE-BUZZ",
+      "status": "warn",
+      "category": "prose",
+      "location": "s-slop bullet 1",
+      "message": "'Robust' is hiding the standard: uptime, error rate, or sample size. Found 'robust'.",
+      "evidence": "robust"
+    },
+    {
+      "check_id": "PROSE-FILLER",
+      "status": "warn",
+      "category": "prose",
+      "location": "s-slop bullet 1",
+      "message": "Use 'to'. Found 'in order to'.",
+      "fix": "Replace with 'to'.",
+      "evidence": "in order to"
+    },
+    {
+      "check_id": "PROSE-LENGTH",
+      "status": "warn",
+      "category": "prose",
+      "location": "s-slop bullet 1",
+      "message": "Bullet is 20 words (warn over 16, fail over 22).",
+      "fix": "Cut it to one idea, or move the rest into the appendix."
+    },
+    {
+      "check_id": "PROSE-PASSIVE",
+      "status": "warn",
+      "category": "prose",
+      "location": "s-slop bullet 2",
+      "message": "Passive construction 'are expected'. Name the actor.",
+      "fix": "This one is a judgment call; deckcheck does not rewrite it.",
+      "evidence": "are expected"
+    },
+    {
+      "check_id": "PROSE-PROSELINT",
+      "status": "warn",
+      "category": "prose",
+      "location": "s-slop",
+      "message": "proselint misc.greylist: Use of 'utilize'. Do you know anyone who needs to utilize the word utilize?"
+    },
+    {
+      "check_id": "PROSE-SLOP-HIT",
+      "status": "warn",
+      "category": "prose",
+      "location": "deck",
+      "message": "slop-guard slop_word: 'delve'.",
+      "evidence": "...ortant to note that we must delve into the landscape and uti..."
+    },
+    {
+      "check_id": "PROSE-SLOP-HIT",
+      "status": "warn",
+      "category": "prose",
+      "location": "deck",
+      "message": "slop-guard slop_word: 'holistic'.",
+      "evidence": "...amless paradigm to unlock holistic synergies.  It's importan..."
+    },
+    {
+      "check_id": "PROSE-SLOP-HIT",
+      "status": "warn",
+      "category": "prose",
+      "location": "deck",
+      "message": "slop-guard slop_word: 'landscape'.",
+      "evidence": "...at we must delve into the landscape and utilize robust solut..."
+    },
+    {
+      "check_id": "PROSE-SLOP-HIT",
+      "status": "warn",
+      "category": "prose",
+      "location": "deck",
+      "message": "slop-guard slop_word: 'leverage'.",
+      "evidence": "... 95 percent, not 100.  We leverage a seamless paradigm to un..."
+    },
+    {
+      "check_id": "PROSE-SLOP-HIT",
+      "status": "warn",
+      "category": "prose",
+      "location": "deck",
+      "message": "slop-guard slop_word: 'paradigm'.",
+      "evidence": "....  We leverage a seamless paradigm to unlock holistic synerg..."
+    },
+    {
+      "check_id": "PROSE-SLOP-HIT",
+      "status": "warn",
+      "category": "prose",
+      "location": "deck",
+      "message": "slop-guard slop_word: 'robust'.",
+      "evidence": "... the landscape and utilize robust solutions in order to empo..."
+    },
+    {
+      "check_id": "PROSE-SLOP-HIT",
+      "status": "warn",
+      "category": "prose",
+      "location": "deck",
+      "message": "slop-guard slop_word: 'seamless'.",
+      "evidence": "..., not 100.  We leverage a seamless paradigm to unlock holist..."
+    },
+    {
+      "check_id": "PROSE-SLOP-HIT",
+      "status": "warn",
+      "category": "prose",
+      "location": "deck",
+      "message": "slop-guard slop_word: 'unlock'.",
+      "evidence": "...age a seamless paradigm to unlock holistic synergies.  It's ..."
+    },
+    {
+      "check_id": "PROSE-VAGUE",
+      "status": "warn",
+      "category": "prose",
+      "location": "s-slop bullet 2",
+      "message": "Replace 'significant' with the number and the unit.",
+      "fix": "Put the quantity and the unit in the same sentence.",
+      "evidence": "Savings are expected by the finance team and the upside is significant without a figure attached to this claim in the current draft."
+    },
+    {
+      "check_id": "STRUCT-MECE",
+      "status": "warn",
+      "category": "structure",
+      "location": "situation/complication",
+      "message": "Section intents overlap (Jaccard 0.71). Separate what each section is allowed to argue.",
+      "evidence": "'Explain the cost gap versus peers' vs 'Explain the cost gap versus peers and why it persists'"
+    }
+  ],
+  "details": {
+    "base_outcome": 64512000.000000015,
+    "tornado": [
+      {
+        "input": "cts",
+        "low": 32.0,
+        "high": 52.0,
+        "low_outcome": 120960000.00000003,
+        "high_outcome": 40320000.00000001,
+        "swing": 80640000.00000003
+      },
+      {
+        "input": "arpu",
+        "low": 55.0,
+        "high": 70.0,
+        "low_outcome": 36288000.00000001,
+        "high_outcome": 96768000.00000003,
+        "swing": 60480000.00000002
+      },
+      {
+        "input": "takeup",
+        "low": 0.18,
+        "high": 0.36,
+        "low_outcome": 41472000.0,
+        "high_outcome": 82944000.0,
+        "swing": 41472000.0
+      },
+      {
+        "input": "homes_passed",
+        "low": 1000000.0,
+        "high": 1400000.0,
+        "low_outcome": 53760000.0,
+        "high_outcome": 75264000.00000001,
+        "swing": 21504000.000000015
+      }
+    ],
+    "break_even": {
+      "solve_for": "takeup",
+      "target": 70000000.0,
+      "value": 0.3038194444444444,
+      "base_input": 0.28,
+      "base_outcome": 64512000.000000015
+    },
+    "payback_years": 6.510416666666665,
+    "monte_carlo": {
+      "n": 2000,
+      "seed": 0,
+      "p10": 45180848.26408377,
+      "p50": 73288617.39882559,
+      "p90": 107734138.02223013,
+      "mean": 75230101.24830443,
+      "success_rate": 0.7105,
+      "success_threshold": 60000000.0
+    }
+  },
+  "passes": [
+    {
+      "check_id": "BENCH-RANGE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "arpu",
+      "message": "Blended ARPU is inside the benchmark band.",
+      "evidence": "62 USD/line/month = 744 USD/line/year; band 576 to 936 (typical 756); source: Fictional composite of public ARPU disclosures, stored per year; captured 2025-06-01"
+    },
+    {
+      "check_id": "BENCH-RANGE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "capex_per_home",
+      "message": "Capex per home passed is inside the benchmark band.",
+      "evidence": "350 USD/home = 350 USD/home; band 250 to 650 (typical 400); source: Fictional build-cost band per home passed; captured 2025-11-01"
+    },
+    {
+      "check_id": "BENCH-RANGE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "churn",
+      "message": "Monthly churn is inside the benchmark band.",
+      "evidence": "1.1 percent/month = 1.1 percent/month; band 0.6 to 1.8 (typical 1); source: Fictional churn band captured for a prior planning cycle; captured 2022-01-01"
+    },
+    {
+      "check_id": "BENCH-RANGE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "peer_cts",
+      "message": "Peer cost to serve is inside the benchmark band.",
+      "evidence": "28 USD/line/month = 28 USD/line/month; band 22 to 40 (typical 32); source: Fictional composite of published access-cost ranges; captured 2025-06-01"
+    },
+    {
+      "check_id": "BENCH-RANGE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "takeup",
+      "message": "Fiber take-up is inside the benchmark band.",
+      "evidence": "0.28 fraction = 0.28 fraction; band 0.15 to 0.4 (typical 0.27); source: Fictional take-up band for overbuild fiber; captured 2025-06-01"
+    },
+    {
+      "check_id": "BRIDGE-CHART",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-bridge",
+      "message": "Waterfall on 's-bridge' matches bridge 'cts_bridge'."
+    },
+    {
+      "check_id": "BRIDGE-SUM",
+      "status": "pass",
+      "category": "analysis",
+      "location": "headcount",
+      "message": "Bridge 'headcount' reconciles to 50 people."
+    },
+    {
+      "check_id": "CLAIM-COVERAGE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-ask c-ask",
+      "message": "Claim is tied to evidence and a ledger condition."
+    },
+    {
+      "check_id": "CLAIM-COVERAGE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-bridge c-bridge",
+      "message": "Claim is tied to evidence and a ledger condition."
+    },
+    {
+      "check_id": "CLAIM-COVERAGE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-chart c-band",
+      "message": "Claim is tied to evidence and a ledger condition."
+    },
+    {
+      "check_id": "CLAIM-COVERAGE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-gap c-gap",
+      "message": "Claim is tied to evidence and a ledger condition."
+    },
+    {
+      "check_id": "CLAIM-COVERAGE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-mix c-mix",
+      "message": "Claim is tied to evidence and a ledger condition."
+    },
+    {
+      "check_id": "CLAIM-COVERAGE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-mix-ok c-mix-ok",
+      "message": "Claim is tied to evidence and a ledger condition."
+    },
+    {
+      "check_id": "CLAIM-COVERAGE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-summary c-summary",
+      "message": "Claim is tied to evidence and a ledger condition."
+    },
+    {
+      "check_id": "CLAIM-COVERAGE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-tornado c-tornado",
+      "message": "Claim is tied to evidence and a ledger condition."
+    },
+    {
+      "check_id": "LAYOUT-OK",
+      "status": "pass",
+      "category": "layout",
+      "location": "northline-fiber-densification.pptx",
+      "message": "No off-slide text, overflow, collisions, or undersized type."
+    },
+    {
+      "check_id": "LEDGER-ORPHAN",
+      "status": "pass",
+      "category": "analysis",
+      "location": "cond-arpu",
+      "message": "Load-bearing condition is cited by a slide."
+    },
+    {
+      "check_id": "LEDGER-ORPHAN",
+      "status": "pass",
+      "category": "analysis",
+      "location": "cond-churn",
+      "message": "Load-bearing condition is cited by a slide."
+    },
+    {
+      "check_id": "LEDGER-ORPHAN",
+      "status": "pass",
+      "category": "analysis",
+      "location": "cond-cts",
+      "message": "Load-bearing condition is cited by a slide."
+    },
+    {
+      "check_id": "LEDGER-ORPHAN",
+      "status": "pass",
+      "category": "analysis",
+      "location": "cond-takeup",
+      "message": "Load-bearing condition is cited by a slide."
+    },
+    {
+      "check_id": "MODEL-CAPEX",
+      "status": "pass",
+      "category": "analysis",
+      "location": "capex",
+      "message": "Model input 'capex' matches the cited metric."
+    },
+    {
+      "check_id": "MODEL-EVAL",
+      "status": "pass",
+      "category": "analysis",
+      "location": "annual_contribution",
+      "message": "Base annual_contribution is 64.51 million.",
+      "evidence": "homes_passed * takeup * (arpu - cts) * 12"
+    },
+    {
+      "check_id": "MODEL-LINK",
+      "status": "pass",
+      "category": "analysis",
+      "location": "arpu",
+      "message": "Model input 'arpu' matches the cited metric."
+    },
+    {
+      "check_id": "MODEL-LINK",
+      "status": "pass",
+      "category": "analysis",
+      "location": "cts",
+      "message": "Model input 'cts' matches the cited metric."
+    },
+    {
+      "check_id": "MODEL-LINK",
+      "status": "pass",
+      "category": "analysis",
+      "location": "homes_passed",
+      "message": "Model input 'homes_passed' matches the cited metric."
+    },
+    {
+      "check_id": "MODEL-LINK",
+      "status": "pass",
+      "category": "analysis",
+      "location": "takeup",
+      "message": "Model input 'takeup' matches the cited metric."
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-ask",
+      "message": "Quantified slide has a source footer.",
+      "evidence": "1.1 percent, $420 million"
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-bridge",
+      "message": "Quantified slide has a source footer.",
+      "evidence": "$26, chart (waterfall)"
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-chart",
+      "message": "Quantified slide has a source footer.",
+      "evidence": "$46, $22, $40, chart (column)"
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-gap",
+      "message": "Quantified slide has a source footer.",
+      "evidence": "$18, $46, $28, $22, $40"
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-mix",
+      "message": "Quantified slide has a source footer.",
+      "evidence": "95 percent, 45, 30, 20"
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-mix-ok",
+      "message": "Quantified slide has a source footer.",
+      "evidence": "100 percent, 50, 30, 20"
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-summary",
+      "message": "Quantified slide has a source footer.",
+      "evidence": "30 percent, $64.5 million, $420 million, 30 percent, 28 percent"
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-tornado",
+      "message": "Quantified slide has a source footer.",
+      "evidence": "chart (column)"
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "slide 13",
+      "message": "Rendered slide with numbers has a source footer."
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "slide 16",
+      "message": "Rendered slide with numbers has a source footer."
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "slide 2",
+      "message": "Rendered slide with numbers has a source footer."
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "slide 4",
+      "message": "Rendered slide with numbers has a source footer."
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "slide 5",
+      "message": "Rendered slide with numbers has a source footer."
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "slide 7",
+      "message": "Rendered slide with numbers has a source footer."
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "slide 8",
+      "message": "Rendered slide with numbers has a source footer."
+    },
+    {
+      "check_id": "PCT-SUM",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-mix-ok",
+      "message": "'steady_mix' sums to 100 percent."
+    },
+    {
+      "check_id": "PRIOR-DRIFT",
+      "status": "pass",
+      "category": "analysis",
+      "location": "arpu",
+      "message": "Blended ARPU is within 5.0% of 'FY25 plan'.",
+      "evidence": "now 62 USD/line/month; prior 61 USD/line/month (61 USD/line/month) in 'FY25 plan'"
+    },
+    {
+      "check_id": "PRIOR-DRIFT",
+      "status": "pass",
+      "category": "analysis",
+      "location": "pilot_months",
+      "message": "Pilot length is within 5.0% of 'FY25 plan'.",
+      "evidence": "now 12 month; prior 12 month (12 month) in 'FY25 plan'"
+    },
+    {
+      "check_id": "PRIOR-DRIFT",
+      "status": "pass",
+      "category": "analysis",
+      "location": "takeup",
+      "message": "Fiber take-up is within 5.0% of 'FY25 plan'.",
+      "evidence": "now 0.28 fraction; prior 0.27 fraction (0.27 fraction) in 'FY25 plan'"
+    },
+    {
+      "check_id": "PROSE-READABILITY",
+      "status": "pass",
+      "category": "prose",
+      "location": "deck",
+      "message": "Flesch-Kincaid grade 7.4, reading ease 63.",
+      "evidence": "words=354"
+    },
+    {
+      "check_id": "PROSE-SLOP",
+      "status": "pass",
+      "category": "prose",
+      "location": "s-ask",
+      "message": "slop-guard score 100/100 (clean).",
+      "evidence": "words=34"
+    },
+    {
+      "check_id": "PROSE-SLOP",
+      "status": "pass",
+      "category": "prose",
+      "location": "s-bridge",
+      "message": "slop-guard score 100/100 (clean).",
+      "evidence": "words=10"
+    },
+    {
+      "check_id": "PROSE-SLOP",
+      "status": "pass",
+      "category": "prose",
+      "location": "s-chart",
+      "message": "slop-guard score 100/100 (clean).",
+      "evidence": "words=11"
+    },
+    {
+      "check_id": "PROSE-SLOP",
+      "status": "pass",
+      "category": "prose",
+      "location": "s-gap",
+      "message": "slop-guard score 100/100 (clean).",
+      "evidence": "words=43"
+    },
+    {
+      "check_id": "PROSE-SLOP",
+      "status": "pass",
+      "category": "prose",
+      "location": "s-overview",
+      "message": "slop-guard score 100/100 (clean).",
+      "evidence": "words=14"
+    },
+    {
+      "check_id": "PROSE-SLOP",
+      "status": "pass",
+      "category": "prose",
+      "location": "s-sec-comp",
+      "message": "slop-guard score 100/100 (clean).",
+      "evidence": "words=10"
+    },
+    {
+      "check_id": "PROSE-SLOP",
+      "status": "pass",
+      "category": "prose",
+      "location": "s-sec-res",
+      "message": "slop-guard score 100/100 (clean).",
+      "evidence": "words=11"
+    },
+    {
+      "check_id": "PROSE-SLOP",
+      "status": "pass",
+      "category": "prose",
+      "location": "s-sec-sit",
+      "message": "slop-guard score 100/100 (clean).",
+      "evidence": "words=11"
+    },
+    {
+      "check_id": "PROSE-SLOP",
+      "status": "pass",
+      "category": "prose",
+      "location": "s-summary",
+      "message": "slop-guard score 100/100 (clean).",
+      "evidence": "words=41"
+    },
+    {
+      "check_id": "PROSE-SLOP",
+      "status": "pass",
+      "category": "prose",
+      "location": "s-title",
+      "message": "slop-guard score 100/100 (clean).",
+      "evidence": "words=10"
+    },
+    {
+      "check_id": "PROSE-SLOP",
+      "status": "pass",
+      "category": "prose",
+      "location": "s-tornado",
+      "message": "slop-guard score 100/100 (clean).",
+      "evidence": "words=10"
+    },
+    {
+      "check_id": "PROSE-SLOP",
+      "status": "pass",
+      "category": "prose",
+      "location": "s-two",
+      "message": "slop-guard score 100/100 (clean).",
+      "evidence": "words=19"
+    },
+    {
+      "check_id": "SENS-MONTECARLO",
+      "status": "pass",
+      "category": "analysis",
+      "location": "annual_contribution",
+      "message": "Monte Carlo n=2000 seed=0: p10 45.18 million, p50 73.29 million, p90 107.73 million. P(outcome \u2265 60.00 million) = 71%."
+    },
+    {
+      "check_id": "SENS-TORNADO",
+      "status": "pass",
+      "category": "analysis",
+      "location": "cts",
+      "message": "Largest swing in annual_contribution is cts (80.64 million between low and high).",
+      "evidence": "cts=80.64 million; arpu=60.48 million; takeup=41.47 million; homes_passed=21.50 million"
+    },
+    {
+      "check_id": "SLIDE-CLAIM",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-ask",
+      "message": "Quantified slide has at least one claim."
+    },
+    {
+      "check_id": "SLIDE-CLAIM",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-bridge",
+      "message": "Quantified slide has at least one claim."
+    },
+    {
+      "check_id": "SLIDE-CLAIM",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-chart",
+      "message": "Quantified slide has at least one claim."
+    },
+    {
+      "check_id": "SLIDE-CLAIM",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-gap",
+      "message": "Quantified slide has at least one claim."
+    },
+    {
+      "check_id": "SLIDE-CLAIM",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-mix",
+      "message": "Quantified slide has at least one claim."
+    },
+    {
+      "check_id": "SLIDE-CLAIM",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-mix-ok",
+      "message": "Quantified slide has at least one claim."
+    },
+    {
+      "check_id": "SLIDE-CLAIM",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-summary",
+      "message": "Quantified slide has at least one claim."
+    },
+    {
+      "check_id": "SLIDE-CLAIM",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-tornado",
+      "message": "Quantified slide has at least one claim."
+    },
+    {
+      "check_id": "SLIDE-CLAIM",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-two",
+      "message": "Quantified slide has at least one claim."
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-ask",
+      "message": "Text density is in range.",
+      "evidence": "words=36 bullets=2"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-bridge",
+      "message": "Text density is in range.",
+      "evidence": "words=23 bullets=0"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-chart",
+      "message": "Text density is in range.",
+      "evidence": "words=22 bullets=0"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-gap",
+      "message": "Text density is in range.",
+      "evidence": "words=44 bullets=3"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-methods",
+      "message": "Text density is in range.",
+      "evidence": "words=37 bullets=3"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-mix",
+      "message": "Text density is in range.",
+      "evidence": "words=17 bullets=0"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-mix-ok",
+      "message": "Text density is in range.",
+      "evidence": "words=16 bullets=0"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-overview",
+      "message": "Text density is in range.",
+      "evidence": "words=14 bullets=1"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-sec-app",
+      "message": "Text density is in range.",
+      "evidence": "words=9 bullets=0"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-sec-comp",
+      "message": "Text density is in range.",
+      "evidence": "words=10 bullets=0"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-sec-res",
+      "message": "Text density is in range.",
+      "evidence": "words=11 bullets=0"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-sec-sit",
+      "message": "Text density is in range.",
+      "evidence": "words=12 bullets=0"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-slop",
+      "message": "Text density is in range.",
+      "evidence": "words=52 bullets=2"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-summary",
+      "message": "Text density is in range.",
+      "evidence": "words=46 bullets=3"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-title",
+      "message": "Text density is in range.",
+      "evidence": "words=10 bullets=0"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-tornado",
+      "message": "Text density is in range.",
+      "evidence": "words=27 bullets=0"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-two",
+      "message": "Text density is in range.",
+      "evidence": "words=19 bullets=1"
+    },
+    {
+      "check_id": "STRUCT-GOVERNING",
+      "status": "pass",
+      "category": "structure",
+      "location": "storyline",
+      "message": "The governing thought is a sentence."
+    },
+    {
+      "check_id": "STRUCT-ONE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-ask",
+      "message": "Title states one message."
+    },
+    {
+      "check_id": "STRUCT-ONE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-bridge",
+      "message": "Title states one message."
+    },
+    {
+      "check_id": "STRUCT-ONE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-chart",
+      "message": "Title states one message."
+    },
+    {
+      "check_id": "STRUCT-ONE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-gap",
+      "message": "Title states one message."
+    },
+    {
+      "check_id": "STRUCT-ONE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-mix",
+      "message": "Title states one message."
+    },
+    {
+      "check_id": "STRUCT-ONE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-mix-ok",
+      "message": "Title states one message."
+    },
+    {
+      "check_id": "STRUCT-ONE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-overview",
+      "message": "Title states one message."
+    },
+    {
+      "check_id": "STRUCT-ONE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-slop",
+      "message": "Title states one message."
+    },
+    {
+      "check_id": "STRUCT-ONE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-summary",
+      "message": "Title states one message."
+    },
+    {
+      "check_id": "STRUCT-ONE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-tornado",
+      "message": "Title states one message."
+    },
+    {
+      "check_id": "STRUCT-ORDER",
+      "status": "pass",
+      "category": "structure",
+      "location": "storyline",
+      "message": "Appendix material is at the end of the deck."
+    },
+    {
+      "check_id": "STRUCT-SECTION",
+      "status": "pass",
+      "category": "structure",
+      "location": "storyline",
+      "message": "Every content slide sits in a section."
+    },
+    {
+      "check_id": "STRUCT-SUMMARY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-summary",
+      "message": "The deck opens the argument with an executive summary."
+    },
+    {
+      "check_id": "STRUCT-TITLE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-ask",
+      "message": "Action title has a verb, so it can carry the storyline."
+    },
+    {
+      "check_id": "STRUCT-TITLE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-bridge",
+      "message": "Action title has a verb, so it can carry the storyline."
+    },
+    {
+      "check_id": "STRUCT-TITLE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-chart",
+      "message": "Action title has a verb, so it can carry the storyline."
+    },
+    {
+      "check_id": "STRUCT-TITLE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-gap",
+      "message": "Action title has a verb, so it can carry the storyline."
+    },
+    {
+      "check_id": "STRUCT-TITLE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-mix",
+      "message": "Action title has a verb, so it can carry the storyline."
+    },
+    {
+      "check_id": "STRUCT-TITLE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-mix-ok",
+      "message": "Action title has a verb, so it can carry the storyline."
+    },
+    {
+      "check_id": "STRUCT-TITLE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-slop",
+      "message": "Action title has a verb, so it can carry the storyline."
+    },
+    {
+      "check_id": "STRUCT-TITLE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-summary",
+      "message": "Action title has a verb, so it can carry the storyline."
+    },
+    {
+      "check_id": "STRUCT-TITLE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-tornado",
+      "message": "Action title has a verb, so it can carry the storyline."
+    },
+    {
+      "check_id": "STRUCT-TITLE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-two",
+      "message": "Action title has a verb, so it can carry the storyline."
+    },
+    {
+      "check_id": "TABLE-SCHEMA",
+      "status": "pass",
+      "category": "analysis",
+      "location": "pilot",
+      "message": "Table 'pilot' matches schema 'build_costs' (2 rows)."
+    },
+    {
+      "check_id": "UNCITED-CONSTANT",
+      "status": "pass",
+      "category": "analysis",
+      "location": "spec",
+      "message": "Every metric and assumption carries a source and a known evidence tag."
+    },
+    {
+      "check_id": "WWHTBT-TEST",
+      "status": "pass",
+      "category": "analysis",
+      "location": "cond-arpu",
+      "message": "Load-bearing condition has a test."
+    },
+    {
+      "check_id": "WWHTBT-TEST",
+      "status": "pass",
+      "category": "analysis",
+      "location": "cond-churn",
+      "message": "Load-bearing condition has a test."
+    },
+    {
+      "check_id": "WWHTBT-TEST",
+      "status": "pass",
+      "category": "analysis",
+      "location": "cond-cts",
+      "message": "Load-bearing condition has a test."
+    },
+    {
+      "check_id": "WWHTBT-TEST",
+      "status": "pass",
+      "category": "analysis",
+      "location": "cond-orphan",
+      "message": "Load-bearing condition has a test."
+    },
+    {
+      "check_id": "WWHTBT-TEST",
+      "status": "pass",
+      "category": "analysis",
+      "location": "cond-takeup",
+      "message": "Load-bearing condition has a test."
+    }
+  ]
+}
