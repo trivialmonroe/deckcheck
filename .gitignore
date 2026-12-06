@@ -10,4 +10,5 @@ htmlcov/
 dist/
 build/
 *.sqlite
+!examples/**/*.sqlite
 .DS_Store
