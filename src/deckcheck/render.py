@@ -240,8 +240,10 @@ def _render_body(slide, presentation: Presentation, slide_spec: SlideSpec) -> No
     if slide_spec.chart is not None and slide_spec.layout in {"chart", "appendix"}:
         _chart(slide, slide_spec.chart, left, top, body_width, body_height, slide_spec.action_title)
         return
-    if slide_spec.table is not None and slide_spec.layout in {"table", "appendix"}:
-        _table(slide, slide_spec, left, top, body_width, min(body_height, 0.42 * (len(slide_spec.table.rows) + 2)))
+    if slide_spec.table is not None and slide_spec.layout in {"table", "appendix", "premortem"}:
+        rows = len(slide_spec.table.rows) + 1
+        height = body_height if slide_spec.layout == "premortem" else min(body_height, 0.42 * (rows + 1))
+        _table(slide, slide_spec, left, top, body_width, height, premortem=slide_spec.layout == "premortem")
         return
     _bullets(slide, left, top, body_width, body_height, [bullet.text for bullet in slide_spec.bullets])
 
@@ -391,35 +393,63 @@ def _waterfall(slide, chart_spec: ChartSpec, left: float, top: float, width: flo
         )
 
 
-def _table(slide, slide_spec: SlideSpec, left: float, top: float, width: float, height: float) -> None:
+def _table(slide, slide_spec: SlideSpec, left: float, top: float, width: float, height: float, *, premortem: bool = False) -> None:
     table_spec = slide_spec.table
     assert table_spec is not None
     rows = len(table_spec.rows) + 1
     cols = len(table_spec.columns)
-    frame = slide.shapes.add_table(rows, cols, Inches(left), Inches(top), Inches(width), Inches(max(height, 0.4 * rows))).table
+    graphic = slide.shapes.add_table(rows, cols, Inches(left), Inches(top), Inches(width), Inches(max(height, 0.4 * rows)))
+    frame = graphic.table
+    widths = _premortem_widths(width, cols) if premortem else [width / cols] * cols
+    for index, column_width in enumerate(widths):
+        frame.columns[index].width = Inches(column_width)
+    data_height = max(height - 0.42, 0.8 * (rows - 1))
+    frame.rows[0].height = Inches(0.38)
+    for index in range(1, rows):
+        frame.rows[index].height = Inches(data_height / max(rows - 1, 1))
     for column, name in enumerate(table_spec.columns):
-        _cell(frame.cell(0, column), name, fill=NAVY, color=WHITE, bold=True)
+        _cell(frame.cell(0, column), name, fill=NAVY, color=WHITE, bold=True, size=12)
     for row_index, row in enumerate(table_spec.rows, start=1):
         fill = PALE if row_index % 2 == 0 else WHITE
         for column, value in enumerate(row):
             plain = cell_plain(value)
-            _cell(frame.cell(row_index, column), "" if plain is None else str(plain), fill=fill, color=INK, bold=False)
+            _cell(
+                frame.cell(row_index, column),
+                "" if plain is None else str(plain),
+                fill=fill,
+                color=INK,
+                bold=False,
+                size=13 if premortem else 12,
+            )
 
 
-def _cell(cell, text: str, *, fill: RGBColor, color: RGBColor, bold: bool) -> None:
+def _premortem_widths(width: float, cols: int) -> list[float]:
+    if cols != 4:
+        return [width / cols] * cols
+    risk = width * 0.34
+    confidence = width * 0.12
+    impact = width * 0.2
+    test = width - risk - confidence - impact
+    return [risk, confidence, impact, test]
+
+
+def _cell(cell, text: str, *, fill: RGBColor, color: RGBColor, bold: bool, size: int = 12) -> None:
     cell.text = ""
     cell.fill.solid()
     cell.fill.fore_color.rgb = fill
+    cell.text_frame.word_wrap = True
     paragraph = cell.text_frame.paragraphs[0]
     paragraph.alignment = PP_ALIGN.LEFT
     run = paragraph.add_run()
     run.text = text
-    run.font.size = Pt(12)
+    run.font.size = Pt(size)
     run.font.bold = bold
     run.font.name = FONT
     run.font.color.rgb = color
     cell.margin_left = Inches(0.08)
     cell.margin_right = Inches(0.08)
+    cell.margin_top = Inches(0.06)
+    cell.margin_bottom = Inches(0.06)
 
 
 def _write_notes(slide, slide_spec: SlideSpec) -> None:

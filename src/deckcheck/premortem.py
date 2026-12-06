@@ -9,7 +9,7 @@ from __future__ import annotations
 
 from deckcheck.models import Finding
 from deckcheck.sensitivity import run_sensitivity
-from deckcheck.spec import Claim, DeckSpec, SlideSpec
+from deckcheck.spec import Claim, DeckSpec, SlideSpec, TableSpec
 
 
 def rank_conditions(spec: DeckSpec, tornado: list[dict[str, object]] | None = None) -> list[dict[str, object]]:
@@ -28,6 +28,7 @@ def rank_conditions(spec: DeckSpec, tornado: list[dict[str, object]] | None = No
             {
                 "id": condition.id,
                 "statement": condition.statement,
+                "short_label": condition.short_label.strip(),
                 "confidence": condition.confidence,
                 "killer": condition.killer,
                 "load_bearing": condition.load_bearing,
@@ -57,32 +58,11 @@ def attach_premortem(spec: DeckSpec) -> tuple[DeckSpec, dict[str, object]]:
         return spec, details_out
     section = "appendix" if any(item.id == "appendix" for item in spec.storyline.sections) else spec.storyline.sections[-1].id
     chosen = ranked[: max(spec.premortem.limit, 1)]
-    bullets = [_short_bullet(item) for item in chosen]
-    claims = [
-        Claim(
-            id=f"pm-{item['id']}",
-            text=str(item["statement"]),
-            evidence_tags=[str(item["evidence_tag"])] if item["evidence_tag"] else [],
-            ledger_ids=[str(item["id"])],
-        )
-        for item in chosen
-        if item["evidence_tag"]
-    ]
-    slide = SlideSpec(
-        id="s-premortem",
-        layout="premortem",
-        section=section,
-        role="premortem",
-        action_title="Three ways this case is wrong, and the test that would settle each.",
-        bullets=[{"text": text} for text in bullets],
-        sources=["WWHTBT ledger in this spec"],
-        claims=claims,
-        narrative=True,
-    )
     updated = spec.model_copy(deep=True)
     slides = list(updated.slides)
     insert_at = next((index for index, item in enumerate(slides) if item.id == "s-methods"), len(slides))
-    slides.insert(insert_at, slide)
+    for offset, chunk in enumerate(_chunks(chosen)):
+        slides.insert(insert_at + offset, _premortem_slide(chunk, section, offset, len(_chunks(chosen))))
     updated.slides = slides
     details_out["premortem_added"] = True
     return updated, details_out
@@ -155,11 +135,85 @@ def lint_premortem(spec: DeckSpec, ranked: list[dict[str, object]]) -> list[Find
     return findings
 
 
-def _short_bullet(item: dict[str, object]) -> str:
-    statement = " ".join(str(item["statement"]).split()[:6]).rstrip(".")
-    test = " ".join(str(item["test"]).split()[:6]).rstrip(".")
-    confidence = float(item["confidence"])
-    return f"{statement}. Gap: confidence {confidence:.0%}. Test: {test}."
+def _chunks(items: list[dict[str, object]]) -> list[list[dict[str, object]]]:
+    """Split the ranking across slides so each cell can wrap. Never clip a sentence."""
+    if not items:
+        return []
+    long = any(_words(str(item.get("short_label") or item["statement"])) > 28 or _words(str(item["test"])) > 28 for item in items)
+    size = 1 if long else 2 if len(items) > 3 else len(items)
+    return [items[index : index + size] for index in range(0, len(items), size)]
+
+
+def _premortem_slide(chunk: list[dict[str, object]], section: str, offset: int, pages: int) -> SlideSpec:
+    slide_id = "s-premortem" if offset == 0 else f"s-premortem-{offset + 1}"
+    if pages == 1:
+        title = "These are the ways this case is wrong, and the test that would settle each."
+    else:
+        title = f"Ways this case is wrong, page {offset + 1} of {pages}."
+    rows = [
+        [
+            _risk_text(item),
+            f"{float(item['confidence']):.0%}",
+            _impact(item),
+            _finish(str(item["test"])),
+        ]
+        for item in chunk
+    ]
+    claims = [
+        Claim(
+            id=f"pm-{item['id']}",
+            text=str(item["statement"]),
+            evidence_tags=[str(item["evidence_tag"])] if item["evidence_tag"] else [],
+            ledger_ids=[str(item["id"])],
+        )
+        for item in chunk
+        if item["evidence_tag"]
+    ]
+    return SlideSpec(
+        id=slide_id,
+        layout="premortem",
+        section=section,
+        role="premortem",
+        action_title=title,
+        table=TableSpec(
+            columns=["Risk", "Confidence", "Impact", "Test"],
+            rows=rows,
+        ),
+        sources=["WWHTBT ledger in this spec"],
+        claims=claims,
+        narrative=True,
+    )
+
+
+def _risk_text(item: dict[str, object]) -> str:
+    label = str(item.get("short_label") or "").strip()
+    source = label or str(item["statement"]).strip()
+    return _finish(source)
+
+
+def _finish(text: str) -> str:
+    """Keep the full sentence. Add a stop only when the author omitted one."""
+    cleaned = " ".join(text.split())
+    if not cleaned:
+        return cleaned
+    if cleaned[-1] in ".!?":
+        return cleaned
+    return cleaned + "."
+
+
+def _impact(item: dict[str, object]) -> str:
+    parts: list[str] = []
+    if item.get("killer"):
+        parts.append("Killer")
+    if item.get("load_bearing"):
+        parts.append("Load-bearing")
+    if float(item.get("score") or 0) >= 1:
+        parts.append("High swing")
+    return ", ".join(parts) or "Watch"
+
+
+def _words(text: str) -> int:
+    return len(text.split())
 
 
 def _swings(tornado: list[dict[str, object]]) -> dict[str, float]:

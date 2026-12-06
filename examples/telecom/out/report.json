@@ -3,11 +3,11 @@
   "version": "0.2.0",
   "target": "examples/telecom/spec.yaml",
   "status": "fail",
-  "prose_score": 22,
+  "prose_score": 27,
   "prose_band": "rewrite",
   "counts": {
-    "pass": 201,
-    "warn": 21,
+    "pass": 202,
+    "warn": 18,
     "fail": 40
   },
   "failures": [
@@ -245,18 +245,9 @@
       "status": "fail",
       "category": "prose",
       "location": "deck",
-      "message": "slop-guard score 10/100 (saturated).",
+      "message": "slop-guard score 8/100 (saturated).",
       "fix": "Replace 'leverage' with the specific action, result, or evidence. Cut 'seamless' unless you can name the concrete property, metric, or consequence. Replace 'paradigm' with the concrete object, event, or claim.",
-      "evidence": "words=468"
-    },
-    {
-      "check_id": "PROSE-SLOP",
-      "status": "fail",
-      "category": "prose",
-      "location": "s-premortem",
-      "message": "slop-guard score 14/100 (saturated).",
-      "fix": "Too many elaboration colons (3 in 61 words) \u2014 use periods or restructure sentences.",
-      "evidence": "words=61"
+      "evidence": "words=422"
     },
     {
       "check_id": "PROSE-SLOP",
@@ -292,6 +283,15 @@
       "location": "s-two",
       "message": "bullet 1 shows 1.2e+07 with no source binding.",
       "fix": "Add a binding to the Excel cell, CSV column, or SQL query this number comes from."
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "fail",
+      "category": "structure",
+      "location": "s-premortem",
+      "message": "Slide is heavy: 96 words.",
+      "fix": "Move detail to the appendix and keep one exhibit on the slide.",
+      "evidence": "words=96 bullets=0"
     },
     {
       "check_id": "STRUCT-ONE",
@@ -387,30 +387,6 @@
       "message": "Use 'to'. Found 'in order to'.",
       "fix": "Replace with 'to'.",
       "evidence": "in order to"
-    },
-    {
-      "check_id": "PROSE-LENGTH",
-      "status": "warn",
-      "category": "prose",
-      "location": "s-premortem bullet 1",
-      "message": "Bullet is 18 words (warn over 16, fail over 22).",
-      "fix": "Cut it to one idea, or move the rest into the appendix."
-    },
-    {
-      "check_id": "PROSE-LENGTH",
-      "status": "warn",
-      "category": "prose",
-      "location": "s-premortem bullet 2",
-      "message": "Bullet is 17 words (warn over 16, fail over 22).",
-      "fix": "Cut it to one idea, or move the rest into the appendix."
-    },
-    {
-      "check_id": "PROSE-LENGTH",
-      "status": "warn",
-      "category": "prose",
-      "location": "s-premortem bullet 3",
-      "message": "Bullet is 17 words (warn over 16, fail over 22).",
-      "fix": "Cut it to one idea, or move the rest into the appendix."
     },
     {
       "check_id": "PROSE-LENGTH",
@@ -514,7 +490,7 @@
       "status": "warn",
       "category": "analysis",
       "location": "sources",
-      "message": "9 of 61 displayed numbers are bound to a source (15%).",
+      "message": "9 of 57 displayed numbers are bound to a source (16%).",
       "fix": "Bind the remaining numbers with data_sources and a binding."
     },
     {
@@ -584,6 +560,7 @@
       {
         "id": "cond-takeup",
         "statement": "Take-up reaches 28 percent of homes passed by month 24.",
+        "short_label": "Take-up must reach 28 percent of homes passed by month 24.",
         "confidence": 0.35,
         "killer": true,
         "load_bearing": true,
@@ -595,6 +572,7 @@
       {
         "id": "cond-cts",
         "statement": "Cost to serve is the input that moves contribution the most.",
+        "short_label": "Cost to serve moves annual contribution more than the other inputs.",
         "confidence": 0.7,
         "killer": false,
         "load_bearing": true,
@@ -606,6 +584,7 @@
       {
         "id": "cond-orphan",
         "statement": "Wholesale dark-fiber rates stay flat through FY27.",
+        "short_label": "Wholesale dark-fiber rates stay flat through FY27.",
         "confidence": 0.6,
         "killer": false,
         "load_bearing": true,
@@ -619,6 +598,7 @@
       {
         "id": "cond-takeup",
         "statement": "Take-up reaches 28 percent of homes passed by month 24.",
+        "short_label": "Take-up must reach 28 percent of homes passed by month 24.",
         "confidence": 0.35,
         "killer": true,
         "load_bearing": true,
@@ -630,6 +610,7 @@
       {
         "id": "cond-cts",
         "statement": "Cost to serve is the input that moves contribution the most.",
+        "short_label": "Cost to serve moves annual contribution more than the other inputs.",
         "confidence": 0.7,
         "killer": false,
         "load_bearing": true,
@@ -641,6 +622,7 @@
       {
         "id": "cond-orphan",
         "statement": "Wholesale dark-fiber rates stay flat through FY27.",
+        "short_label": "Wholesale dark-fiber rates stay flat through FY27.",
         "confidence": 0.6,
         "killer": false,
         "load_bearing": true,
@@ -652,6 +634,7 @@
       {
         "id": "cond-arpu",
         "statement": "Blended ARPU stays at or above $55 per line per month.",
+        "short_label": "",
         "confidence": 0.75,
         "killer": false,
         "load_bearing": true,
@@ -663,6 +646,7 @@
       {
         "id": "cond-churn",
         "statement": "Monthly churn stays near 1.1 percent.",
+        "short_label": "",
         "confidence": 0.8,
         "killer": false,
         "load_bearing": true,
@@ -674,6 +658,7 @@
       {
         "id": "cond-regulatory",
         "statement": "The franchise approval arrives before construction starts.",
+        "short_label": "",
         "confidence": 0.92,
         "killer": true,
         "load_bearing": true,
@@ -1267,7 +1252,7 @@
       "category": "structure",
       "location": "s-premortem",
       "message": "Quantified slide has a source footer.",
-      "evidence": "28 percent, 35%, 70%, 60%"
+      "evidence": "28 percent, 35%, 22 percent, 70%, 60%, 3 percent"
     },
     {
       "check_id": "NUM-SOURCE",
@@ -1431,12 +1416,19 @@
       "evidence": "now 0.28 fraction; prior 0.27 fraction (0.27 fraction) in 'FY25 plan'"
     },
     {
+      "check_id": "PROSE-FRAGMENT",
+      "status": "pass",
+      "category": "prose",
+      "location": "deck",
+      "message": "No bullet or table cell ends mid-sentence."
+    },
+    {
       "check_id": "PROSE-READABILITY",
       "status": "pass",
       "category": "prose",
       "location": "deck",
-      "message": "Flesch-Kincaid grade 6.2, reading ease 69.",
-      "evidence": "words=468"
+      "message": "Flesch-Kincaid grade 6.7, reading ease 67.",
+      "evidence": "words=422"
     },
     {
       "check_id": "PROSE-SLOP",
@@ -1477,6 +1469,14 @@
       "location": "s-overview",
       "message": "slop-guard score 100/100 (clean).",
       "evidence": "words=14"
+    },
+    {
+      "check_id": "PROSE-SLOP",
+      "status": "pass",
+      "category": "prose",
+      "location": "s-premortem",
+      "message": "slop-guard score 100/100 (clean).",
+      "evidence": "words=15"
     },
     {
       "check_id": "PROSE-SLOP",
@@ -1758,14 +1758,6 @@
       "location": "s-pie",
       "message": "Text density is in range.",
       "evidence": "words=15 bullets=0"
-    },
-    {
-      "check_id": "STRUCT-DENSITY",
-      "status": "pass",
-      "category": "structure",
-      "location": "s-premortem",
-      "message": "Text density is in range.",
-      "evidence": "words=65 bullets=3"
     },
     {
       "check_id": "STRUCT-DENSITY",

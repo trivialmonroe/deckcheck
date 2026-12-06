@@ -202,6 +202,10 @@ class AnalysisModel(SpecModel):
 class LedgerCondition(SpecModel):
     id: str
     statement: str
+    short_label: str = Field(
+        default="",
+        description="Optional complete sentence for the pre-mortem. Never a clipped fragment of statement.",
+    )
     load_bearing: bool = False
     confidence: float = Field(ge=0, le=1)
     evidence_tag: str = ""

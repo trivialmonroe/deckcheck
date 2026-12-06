@@ -248,6 +248,7 @@ model:
 ledger:
   - id: cond-takeup
     statement: Take-up reaches 28 percent of homes passed by month 24.
+    short_label: Take-up must reach 28 percent of homes passed by month 24.
     load_bearing: true
     confidence: 0.35
     evidence_tag: EV-TAKEUP
@@ -264,6 +265,7 @@ ledger:
     input_key: arpu
   - id: cond-cts
     statement: Cost to serve is the input that moves contribution the most.
+    short_label: Cost to serve moves annual contribution more than the other inputs.
     load_bearing: true
     confidence: 0.7
     evidence_tag: EV-CTS
@@ -279,6 +281,7 @@ ledger:
     killer: false
   - id: cond-orphan
     statement: Wholesale dark-fiber rates stay flat through FY27.
+    short_label: Wholesale dark-fiber rates stay flat through FY27.
     load_bearing: true
     confidence: 0.6
     evidence_tag: EV-WHOLESALE

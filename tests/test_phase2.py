@@ -10,11 +10,12 @@ from deckcheck.charts import highlight_indexes, recommend_chart
 from deckcheck.cli import main
 from deckcheck.decision import lint_decision
 from deckcheck.models import DeckcheckError
-from deckcheck.pipeline import refresh_target
+from deckcheck.pipeline import build, refresh_target
 from deckcheck.premortem import rank_conditions
+from deckcheck.prose import fragment_reason, lint_fragments
 from deckcheck.sources import read_source
 from deckcheck.spec import DataSource, load_spec
-from tests.conftest import base_spec, write_spec
+from tests.conftest import EXAMPLE, base_spec, write_spec
 
 
 def _workbook(path: Path, value: float) -> None:
@@ -139,6 +140,37 @@ def test_chart_rules_and_premortem_order():
     spec = load_spec_from_dict(payload).spec
     ranked = rank_conditions(spec, [{"input": "takeup", "swing": 80}, {"input": "other", "swing": 5}])
     assert ranked[0]["id"] == "weak"
+
+
+def test_cut_off_sentences_fail_and_the_premortem_table_does_not():
+    assert fragment_reason("The three-metro trial shows at least.") == "mid-sentence"
+    assert fragment_reason("Cost to serve is the") == "mid-sentence"
+    assert fragment_reason("Take-up reaches 28 percent of homes...") == "truncated"
+    assert fragment_reason("Take-up must reach 28 percent of homes passed by month 24.") is None
+    assert fragment_reason("35%") is None
+    assert fragment_reason("Killer, high swing") is None
+    payload = base_spec()
+    payload["slides"][1]["bullets"] = ["The three-metro trial shows at least."]
+    findings = lint_fragments(load_spec_from_dict(payload).spec)
+    assert any(item.check_id == "PROSE-FRAGMENT" and item.status == "fail" for item in findings)
+    out = Path("/tmp/premortem-check")
+    result = build(EXAMPLE, out_dir=out)
+    fragments = [item for item in result.findings if item.check_id == "PROSE-FRAGMENT" and item.status == "fail"]
+    assert fragments == []
+    from pptx import Presentation
+
+    presentation = Presentation(str(result.pptx_path))
+    text = "\n".join(
+        cell.text
+        for slide in presentation.slides
+        for shape in slide.shapes
+        if shape.has_table
+        for cell in shape.table.iter_cells()
+    )
+    assert "homes passed by month 24." in text
+    assert "The three-metro trial shows at least 22 percent by month 12." in text
+    assert "shows at least." not in text
+    assert "is the input." not in text
 
 
 def load_spec_from_dict(payload: dict):

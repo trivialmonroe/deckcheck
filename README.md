@@ -260,7 +260,7 @@ decision:
 
 ## Pre-mortem
 
-Conditions are scored `(1 - confidence) × load`, with extra weight for a killer flag and for tornado swing on `input_key`. The top three become an appendix slide (`premortem.auto`, on by default) titled as the three ways the case is wrong, each with the evidence gap and the test. `PREMORTEM-GAP` fails when a killer, or any top-three risk, is still not cited by a claim. Cite it on a decision slide, or leave the generated pre-mortem in the deck.
+Conditions are scored `(1 - confidence) × load`, with extra weight for a killer flag and for tornado swing on `input_key`. The top three become an appendix table (`premortem.auto`, on by default) with columns Risk, Confidence, Impact, and Test. Risk uses `short_label` when that field is a complete sentence, otherwise the full statement. Nothing is clipped to a word cap. A long row wraps, and a long list splits across slides. `PROSE-FRAGMENT` fails a bullet or table cell that ends mid-sentence or on an ellipsis. `PREMORTEM-GAP` fails when a killer, or any top-three risk, is still not cited by a claim.
 
 ## Charts that make the point
 

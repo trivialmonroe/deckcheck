@@ -1,14 +1,14 @@
 # Deckcheck report — examples/telecom/spec.yaml
 
 Status: **FAIL**
-Prose score: **22/100** (rewrite)
+Prose score: **27/100** (rewrite)
 
 ## Summary
 
 | Status | Count |
 | --- | ---: |
-| pass | 201 |
-| warn | 21 |
+| pass | 202 |
+| warn | 18 |
 | fail | 40 |
 
 ## Failures
@@ -203,19 +203,11 @@ Evidence: unlock
 
 ### PROSE-SLOP `deck`
 
-slop-guard score 10/100 (saturated).
+slop-guard score 8/100 (saturated).
 
-Evidence: words=468
+Evidence: words=422
 
 Fix: Replace 'leverage' with the specific action, result, or evidence. Cut 'seamless' unless you can name the concrete property, metric, or consequence. Replace 'paradigm' with the concrete object, event, or claim.
-
-### PROSE-SLOP `s-premortem`
-
-slop-guard score 14/100 (saturated).
-
-Evidence: words=61
-
-Fix: Too many elaboration colons (3 in 61 words) — use periods or restructure sentences.
 
 ### PROSE-SLOP `s-slop`
 
@@ -246,6 +238,14 @@ Fix: Re-read the source with deckcheck refresh before the meeting.
 bullet 1 shows 1.2e+07 with no source binding.
 
 Fix: Add a binding to the Excel cell, CSV column, or SQL query this number comes from.
+
+### STRUCT-DENSITY `s-premortem`
+
+Slide is heavy: 96 words.
+
+Evidence: words=96 bullets=0
+
+Fix: Move detail to the appendix and keep one exhibit on the slide.
 
 ### STRUCT-ONE `s-two`
 
@@ -325,24 +325,6 @@ Evidence: in order to
 
 Fix: Replace with 'to'.
 
-### PROSE-LENGTH `s-premortem bullet 1`
-
-Bullet is 18 words (warn over 16, fail over 22).
-
-Fix: Cut it to one idea, or move the rest into the appendix.
-
-### PROSE-LENGTH `s-premortem bullet 2`
-
-Bullet is 17 words (warn over 16, fail over 22).
-
-Fix: Cut it to one idea, or move the rest into the appendix.
-
-### PROSE-LENGTH `s-premortem bullet 3`
-
-Bullet is 17 words (warn over 16, fail over 22).
-
-Fix: Cut it to one idea, or move the rest into the appendix.
-
 ### PROSE-LENGTH `s-slop bullet 1`
 
 Bullet is 20 words (warn over 16, fail over 22).
@@ -419,7 +401,7 @@ Fix: Put the quantity and the unit in the same sentence.
 
 ### SOURCE-COVERAGE `sources`
 
-9 of 61 displayed numbers are bound to a source (15%).
+9 of 57 displayed numbers are bound to a source (16%).
 
 Fix: Bind the remaining numbers with data_sources and a binding.
 
@@ -785,7 +767,7 @@ Evidence: chart (pie)
 
 Quantified slide has a source footer.
 
-Evidence: 28 percent, 35%, 70%, 60%
+Evidence: 28 percent, 35%, 22 percent, 70%, 60%, 3 percent
 
 ### NUM-SOURCE `s-rank`
 
@@ -889,11 +871,15 @@ Fiber take-up is within 5.0% of 'FY25 plan'.
 
 Evidence: now 0.28 fraction; prior 0.27 fraction (0.27 fraction) in 'FY25 plan'
 
+### PROSE-FRAGMENT `deck`
+
+No bullet or table cell ends mid-sentence.
+
 ### PROSE-READABILITY `deck`
 
-Flesch-Kincaid grade 6.2, reading ease 69.
+Flesch-Kincaid grade 6.7, reading ease 67.
 
-Evidence: words=468
+Evidence: words=422
 
 ### PROSE-SLOP `s-ask`
 
@@ -924,6 +910,12 @@ Evidence: words=43
 slop-guard score 100/100 (clean).
 
 Evidence: words=14
+
+### PROSE-SLOP `s-premortem`
+
+slop-guard score 100/100 (clean).
+
+Evidence: words=15
 
 ### PROSE-SLOP `s-rec-bad`
 
@@ -1116,12 +1108,6 @@ Evidence: words=14 bullets=1
 Text density is in range.
 
 Evidence: words=15 bullets=0
-
-### STRUCT-DENSITY `s-premortem`
-
-Text density is in range.
-
-Evidence: words=65 bullets=3
 
 ### STRUCT-DENSITY `s-rank`
 
@@ -1422,6 +1408,7 @@ Load-bearing condition has a test.
     {
       "id": "cond-takeup",
       "statement": "Take-up reaches 28 percent of homes passed by month 24.",
+      "short_label": "Take-up must reach 28 percent of homes passed by month 24.",
       "confidence": 0.35,
       "killer": true,
       "load_bearing": true,
@@ -1433,6 +1420,7 @@ Load-bearing condition has a test.
     {
       "id": "cond-cts",
       "statement": "Cost to serve is the input that moves contribution the most.",
+      "short_label": "Cost to serve moves annual contribution more than the other inputs.",
       "confidence": 0.7,
       "killer": false,
       "load_bearing": true,
@@ -1444,6 +1432,7 @@ Load-bearing condition has a test.
     {
       "id": "cond-orphan",
       "statement": "Wholesale dark-fiber rates stay flat through FY27.",
+      "short_label": "Wholesale dark-fiber rates stay flat through FY27.",
       "confidence": 0.6,
       "killer": false,
       "load_bearing": true,
@@ -1457,6 +1446,7 @@ Load-bearing condition has a test.
     {
       "id": "cond-takeup",
       "statement": "Take-up reaches 28 percent of homes passed by month 24.",
+      "short_label": "Take-up must reach 28 percent of homes passed by month 24.",
       "confidence": 0.35,
       "killer": true,
       "load_bearing": true,
@@ -1468,6 +1458,7 @@ Load-bearing condition has a test.
     {
       "id": "cond-cts",
       "statement": "Cost to serve is the input that moves contribution the most.",
+      "short_label": "Cost to serve moves annual contribution more than the other inputs.",
       "confidence": 0.7,
       "killer": false,
       "load_bearing": true,
@@ -1479,6 +1470,7 @@ Load-bearing condition has a test.
     {
       "id": "cond-orphan",
       "statement": "Wholesale dark-fiber rates stay flat through FY27.",
+      "short_label": "Wholesale dark-fiber rates stay flat through FY27.",
       "confidence": 0.6,
       "killer": false,
       "load_bearing": true,
@@ -1490,6 +1482,7 @@ Load-bearing condition has a test.
     {
       "id": "cond-arpu",
       "statement": "Blended ARPU stays at or above $55 per line per month.",
+      "short_label": "",
       "confidence": 0.75,
       "killer": false,
       "load_bearing": true,
@@ -1501,6 +1494,7 @@ Load-bearing condition has a test.
     {
       "id": "cond-churn",
       "statement": "Monthly churn stays near 1.1 percent.",
+      "short_label": "",
       "confidence": 0.8,
       "killer": false,
       "load_bearing": true,
@@ -1512,6 +1506,7 @@ Load-bearing condition has a test.
     {
       "id": "cond-regulatory",
       "statement": "The franchise approval arrives before construction starts.",
+      "short_label": "",
       "confidence": 0.92,
       "killer": true,
       "load_bearing": true,

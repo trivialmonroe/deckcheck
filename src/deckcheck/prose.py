@@ -6,7 +6,7 @@ import re
 
 from deckcheck.lexicon import CompiledRule, Lexicon
 from deckcheck.models import Finding
-from deckcheck.spec import DeckSpec
+from deckcheck.spec import DeckSpec, cell_plain
 from deckcheck.wrappers import proselint_findings, readability_finding, slop_guard_findings
 
 _BE = re.compile(r"\b(?:am|is|are|was|were|be|been|being)\s+([A-Za-z]+)", re.IGNORECASE)
@@ -57,6 +57,7 @@ def lint_prose(spec: DeckSpec, lexicon: Lexicon) -> tuple[list[Finding], float |
     if narrative.strip():
         findings.extend(_proselint_by_slide(spec))
         findings.append(readability_finding(narrative, lexicon.limits, "deck"))
+    findings.extend(lint_fragments(spec))
     return findings, slop_score
 
 
@@ -265,6 +266,110 @@ def _length_finding(text: str, location: str, lexicon: Lexicon, kind: str) -> li
             fix="Cut it to one idea, or move the rest into the appendix.",
         )
     ]
+
+
+_DANGLING = frozenset(
+    {
+        "a",
+        "an",
+        "the",
+        "of",
+        "to",
+        "for",
+        "in",
+        "on",
+        "at",
+        "by",
+        "with",
+        "and",
+        "or",
+        "but",
+        "nor",
+        "from",
+        "into",
+        "over",
+        "after",
+        "before",
+        "within",
+        "than",
+        "least",
+        "as",
+        "that",
+        "which",
+    }
+)
+
+
+def fragment_reason(text: str) -> str | None:
+    """Return why ``text`` is a clipped or unfinished sentence, or None.
+
+    Short labels such as ``35%`` or ``Killer`` are left alone. A prose fragment
+    fails when it ends on a function word, an ellipsis, or runs on without a stop.
+    """
+    stripped = " ".join(text.strip().split())
+    if not stripped:
+        return None
+    if stripped.endswith(("...", "…")):
+        return "truncated"
+    words = _WORD.findall(stripped)
+    if len(words) < 4:
+        return None
+    last = words[-1].casefold()
+    if last in _DANGLING:
+        return "mid-sentence"
+    if len(words) >= 8 and stripped[-1] not in ".!?":
+        return "mid-sentence"
+    return None
+
+
+def lint_fragments(spec: DeckSpec) -> list[Finding]:
+    """Fail bullets and table cells that were cut off mid-sentence."""
+    findings: list[Finding] = []
+    for slide in spec.slides:
+        for index, bullet in enumerate(slide.bullets, start=1):
+            reason = fragment_reason(bullet.text)
+            if reason:
+                findings.append(_fragment_finding(f"{slide.id} bullet {index}", bullet.text, reason))
+        if slide.table is None:
+            continue
+        for row_index, row in enumerate(slide.table.rows, start=1):
+            for column_index, cell in enumerate(row):
+                plain = cell_plain(cell)
+                if not isinstance(plain, str):
+                    continue
+                reason = fragment_reason(plain)
+                if reason:
+                    header = slide.table.columns[column_index] if column_index < len(slide.table.columns) else "cell"
+                    findings.append(
+                        _fragment_finding(f"{slide.id} {header} row {row_index}", plain, reason)
+                    )
+    if not findings:
+        findings.append(
+            Finding(
+                check_id="PROSE-FRAGMENT",
+                status="pass",
+                category="prose",
+                location="deck",
+                message="No bullet or table cell ends mid-sentence.",
+            )
+        )
+    return findings
+
+
+def _fragment_finding(location: str, text: str, reason: str) -> Finding:
+    if reason == "truncated":
+        message = "This text was truncated. Write a complete sentence or split the slide."
+    else:
+        message = "This text ends mid-sentence. Finish the sentence or move the rest to the next line."
+    return Finding(
+        check_id="PROSE-FRAGMENT",
+        status="fail",
+        category="prose",
+        location=location,
+        message=message,
+        fix="Do not clip to a word limit. Use a complete short_label, or wrap onto another slide.",
+        evidence=text[:180],
+    )
 
 
 def _replace(text: str, rule: CompiledRule) -> tuple[str, list[str]]:
