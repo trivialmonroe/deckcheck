@@ -9,8 +9,12 @@ from __future__ import annotations
 
 from datetime import date
 
+from deckcheck.charts import lint_charts
+from deckcheck.decision import DecisionJudge, lint_decision
 from deckcheck.models import DeckcheckError, Finding
+from deckcheck.premortem import lint_premortem, rank_conditions
 from deckcheck.sensitivity import run_sensitivity
+from deckcheck.sources import lint_sources
 from deckcheck.spec import DeckSpec, LoadedDeck, Metric, load_spec
 from deckcheck.store import Benchmark, BenchmarkStore
 from deckcheck.structure import slide_quantities
@@ -18,7 +22,13 @@ from deckcheck.tables import lint_tables
 from deckcheck.units import UnitError, convert
 
 
-def validate_loaded(loaded: LoadedDeck, store: BenchmarkStore | None = None) -> tuple[list[Finding], dict[str, object]]:
+def validate_loaded(
+    loaded: LoadedDeck,
+    store: BenchmarkStore | None = None,
+    *,
+    judge: DecisionJudge | None = None,
+    premortem_ranked: list[dict[str, object]] | None = None,
+) -> tuple[list[Finding], dict[str, object]]:
     """Run every analysis check. Benchmarks and priors are loaded into ``store``."""
     spec = loaded.spec
     database = store or BenchmarkStore()
@@ -64,7 +74,22 @@ def validate_loaded(loaded: LoadedDeck, store: BenchmarkStore | None = None) -> 
         model_findings, details = run_sensitivity(spec.model)
         findings.extend(model_findings)
     findings.extend(lint_tables(loaded))
+    findings.extend(lint_sources(loaded))
+    findings.extend(lint_decision(spec, judge))
+    findings.extend(lint_charts(spec))
+    ranked = premortem_ranked if premortem_ranked is not None else rank_conditions(spec, _tornado(details))
+    findings.extend(lint_premortem(spec, ranked))
+    if ranked:
+        details["premortem"] = ranked[: spec.premortem.limit]
+        details["premortem_ranking"] = ranked
     return findings, details
+
+
+def _tornado(details: dict[str, object]) -> list[dict[str, object]]:
+    raw = details.get("tornado") or []
+    if isinstance(raw, list):
+        return [row for row in raw if isinstance(row, dict)]
+    return []
 
 
 def _coverage(spec: DeckSpec) -> list[Finding]:

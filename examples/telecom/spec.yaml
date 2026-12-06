@@ -7,6 +7,31 @@ meta:
   audience: Associate director, network planning, and staff
   classification: Internal — fictional
   template: template.pptx
+decision:
+  ask: Approve a 12-month pilot and hold the full build.
+  needed: Go or no-go on the pilot.
+  owner: Associate director, network planning
+  deadline: "2026-03-15"
+  recommendation: The plan misses a six-year payback unless take-up rises above 30 percent.
+data_sources:
+  - id: src_cts
+    kind: excel
+    path: data/model.xlsx
+    ref: CostToServe
+  - id: src_peer
+    kind: csv
+    path: data/actuals.csv
+    column: value
+    match:
+      metric: peer_cts
+  - id: src_homes
+    kind: sql
+    url: sqlite:///data/facts.sqlite
+    query: "SELECT homes FROM footprint WHERE year = 2026"
+  - id: src_capex_home
+    kind: excel
+    path: data/model.xlsx
+    ref: Costs!C5
 storyline:
   governing_thought: Fiber densification pays back only if take-up clears 30 percent, and the base plan misses that bar.
   sections:
@@ -36,6 +61,7 @@ evidence:
   - {tag: EV-WACC, source: Treasury planning rate (fictional), date: "2026-01-05"}
   - {tag: EV-PILOT, source: Steering note (fictional), date: "2026-02-20"}
   - {tag: EV-WHOLESALE, source: Wholesale contract file (fictional), date: "2025-12-01"}
+  - {tag: EV-REG, source: Regulatory memo (fictional), date: "2026-02-01"}
   - {tag: EV-MODEL, source: Deckcheck one-way run on this spec, date: "2026-03-01"}
 assumptions:
   - id: pilot_months
@@ -55,6 +81,13 @@ metrics:
     evidence_tag: EV-CTS
     benchmark_key: cost_to_serve
     require_benchmark: true
+    binding:
+      source: src_cts
+      tolerance: 0.05
+      snapshot:
+        value: 46
+        fingerprint: sha256:e0a1ec331cf6f1b2ee71c363129854ec9e6c6b44fbdd0f421ee9b0c29b71d7e7
+        captured_at: "2026-03-01T00:00:00+00:00"
   - id: peer_cts
     name: Peer cost to serve
     value: 28
@@ -65,6 +98,9 @@ metrics:
     evidence_tag: EV-PEER
     benchmark_key: cost_to_serve
     require_benchmark: true
+    binding:
+      source: src_peer
+      tolerance: 0.05
   - id: arpu
     name: Blended ARPU
     value: 62
@@ -93,6 +129,13 @@ metrics:
     period: FY26
     source: Footprint file FY26 (fictional)
     evidence_tag: EV-HOMES
+    binding:
+      source: src_homes
+      tolerance: 1
+      snapshot:
+        value: 1200000
+        fingerprint: sha256:d4ad7c5e24ee7dd5cf13073c9568d59b8ca75b416550801334d9375f76137bfa
+        captured_at: "2026-03-01T00:00:00+00:00"
   - id: capex
     name: Build capex
     value: 420000000
@@ -111,6 +154,13 @@ metrics:
     evidence_tag: EV-CAPEX
     benchmark_key: capex_per_home
     require_benchmark: true
+    binding:
+      source: src_capex_home
+      tolerance: 0.5
+      snapshot:
+        value: 350
+        fingerprint: sha256:stale
+        captured_at: "2026-01-01T00:00:00+00:00"
   - id: churn
     name: Monthly churn
     value: 1.1
@@ -234,6 +284,13 @@ ledger:
     evidence_tag: EV-WHOLESALE
     test: The Q2 contract renewal prices within 3 percent of the current rate.
     killer: false
+  - id: cond-regulatory
+    statement: The franchise approval arrives before construction starts.
+    load_bearing: true
+    confidence: 0.92
+    evidence_tag: EV-REG
+    test: Counsel confirms the franchise order by 1 April.
+    killer: true
 benchmarks_file: benchmarks.yaml
 prior_specs:
   - path: prior.yaml
@@ -395,6 +452,7 @@ slides:
     layout: bullets
     section: complication
     action_title: Densify fiber in the top metros. Fund it from the copper harvest.
+    require_bindings: true
     bullets:
       - Unscoped vendor credits could add $12 million.
     claims:
@@ -411,9 +469,11 @@ slides:
     layout: bullets
     section: resolution
     action_title: Approve only a pilot until take-up evidence clears the killer test.
+    role: recommendation
     bullets:
       - text: Monthly churn stays at 1.1 percent and sits inside an old band.
         metric_refs: [churn]
+      - Take-up must clear 30 percent by month 24 before the full build.
       - Do not release the full $420 million until the trial reports.
     sources:
       - label: Retention dashboard (fictional)
@@ -477,6 +537,101 @@ slides:
         evidence_tags: [EV-CAPEX]
         ledger_ids: [cond-cts]
         metric_refs: [capex]
+  - id: s-rec-bad
+    layout: bullets
+    section: resolution
+    role: recommendation
+    action_title: We should expand the footprint.
+    bullets:
+      - The opportunity is attractive across the region.
+    sources:
+      - Steering note (fictional)
+  - id: s-pie
+    layout: chart
+    section: appendix
+    action_title: The capex mix is split across six buckets.
+    chart:
+      kind: pie
+      unit: percent
+      categories: [Access, Transport, IT, Power, Labor, Other]
+      series:
+        - name: Share
+          values: [20, 18, 16, 15, 17, 14]
+    sources:
+      - Build estimate FY26 (fictional)
+    relies_on:
+      metrics: [capex]
+    claims:
+      - id: c-pie
+        text: A six-slice pie hides the mix.
+        evidence_tags: [EV-CAPEX]
+        ledger_ids: [cond-cts]
+        metric_refs: [capex]
+  - id: s-rank
+    layout: chart
+    section: appendix
+    action_title: Markets ranked by homes passed.
+    chart:
+      kind: bar
+      unit: thousand homes
+      categories: [Cedar, Harbor, Ridgeline]
+      series:
+        - name: Homes
+          values: [10, 40, 25]
+    sources:
+      - Footprint file FY26 (fictional)
+    relies_on:
+      metrics: [homes_passed]
+    claims:
+      - id: c-rank
+        text: The ranking is not sorted.
+        evidence_tags: [EV-HOMES]
+        ledger_ids: [cond-cts]
+        metric_refs: [homes_passed]
+  - id: s-direction
+    layout: chart
+    section: appendix
+    action_title: Peer median is above Northline at $20 versus $30.
+    chart:
+      kind: column
+      unit: USD/line/month
+      categories: [Peer median, Northline]
+      series:
+        - name: Cost to serve
+          values: [20, 30]
+    sources:
+      - Northline cost study FY25 (fictional)
+    relies_on:
+      metrics: [cts, peer_cts]
+    claims:
+      - id: c-direction
+        text: The title has the comparison backwards.
+        evidence_tags: [EV-CTS]
+        ledger_ids: [cond-cts]
+        metric_refs: [cts]
+  - id: s-axis
+    layout: chart
+    section: appendix
+    action_title: Cost to serve is $46 per line.
+    chart:
+      kind: column
+      unit: USD/line/month
+      axis_min: 20
+      highlight: true
+      categories: [Northline, Peer median]
+      series:
+        - name: Cost to serve
+          values: [46, 28]
+    sources:
+      - Northline cost study FY25 (fictional)
+    relies_on:
+      metrics: [cts, peer_cts]
+    claims:
+      - id: c-axis
+        text: The axis does not start at zero.
+        evidence_tags: [EV-CTS]
+        ledger_ids: [cond-cts]
+        metric_refs: [cts]
   - id: s-methods
     layout: appendix
     section: appendix

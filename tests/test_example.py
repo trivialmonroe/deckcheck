@@ -31,6 +31,16 @@ def test_example_build_shows_pass_and_fail(tmp_path):
         "WWHTBT-BASE",
         "PAYBACK",
         "TABLE-SCHEMA",
+        "SOURCE-MISMATCH",
+        "SOURCE-STALE",
+        "SOURCE-UNBOUND",
+        "DEC-OUTCOME",
+        "DEC-IMPLICATION",
+        "PREMORTEM-GAP",
+        "CHART-TYPE",
+        "CHART-CONSISTENCY",
+        "CHART-SORT",
+        "CHART-AXIS",
     ):
         assert check_id in by_status["fail"], check_id
 
@@ -51,6 +61,11 @@ def test_example_build_shows_pass_and_fail(tmp_path):
         "UNCITED-CONSTANT",
         "CLAIM-COVERAGE",
         "LAYOUT-OK",
+        "SOURCE-MATCH",
+        "DEC-LEAD",
+        "DEC-ASK",
+        "PREMORTEM-SLIDE",
+        "CHART-LABEL",
     ):
         assert check_id in by_status["pass"], check_id
 

@@ -19,8 +19,9 @@ from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
 from pptx.oxml.ns import qn
 from pptx.util import Emu, Inches, Pt
 
+from deckcheck.charts import highlight_indexes
 from deckcheck.models import DeckcheckError
-from deckcheck.spec import ChartSpec, DeckSpec, SlideSpec
+from deckcheck.spec import ChartSpec, DeckSpec, SlideSpec, cell_plain
 
 NAVY = RGBColor(0x0B, 0x1F, 0x33)
 CRIMSON = RGBColor(0x8C, 0x2F, 0x39)
@@ -31,6 +32,7 @@ PALE = RGBColor(0xF4, 0xF6, 0xF8)
 GREEN = RGBColor(0x1F, 0x7A, 0x4D)
 WHITE = RGBColor(0xFF, 0xFF, 0xFF)
 GOLD = RGBColor(0xC4, 0x8A, 0x3A)
+MUTED = RGBColor(0xC5, 0xCD, 0xD1)
 FONT = "Calibri"
 
 _CHART_TYPES = {
@@ -73,11 +75,14 @@ def render_deck(spec: DeckSpec, path: str | Path, template: str | Path | None = 
         elif slide_spec.layout == "section":
             _render_section(slide, presentation, slide_spec, section.title if section else "")
         else:
-            kicker = "APPENDIX" if slide_spec.layout == "appendix" or (slide_spec.section or "") == "appendix" else ""
-            if section and not kicker:
-                kicker = section.title.upper()
-            elif section and kicker:
-                kicker = f"APPENDIX  ·  {section.title.upper()}"
+            if slide_spec.layout == "premortem" or slide_spec.role == "premortem":
+                kicker = "PRE-MORTEM"
+            else:
+                kicker = "APPENDIX" if slide_spec.layout == "appendix" or (slide_spec.section or "") == "appendix" else ""
+                if section and not kicker:
+                    kicker = section.title.upper()
+                elif section and kicker:
+                    kicker = f"APPENDIX  ·  {section.title.upper()}"
             _content_chrome(slide, presentation, slide_spec, spec, kicker, index, total)
             _render_body(slide, presentation, slide_spec)
         _write_notes(slide, slide_spec)
@@ -225,7 +230,7 @@ def _render_body(slide, presentation: Presentation, slide_spec: SlideSpec) -> No
     if slide_spec.layout == "two_column" and slide_spec.chart is not None:
         column = (body_width - 0.3) / 2
         _bullets(slide, left, top, column, body_height, [bullet.text for bullet in slide_spec.bullets])
-        _chart(slide, slide_spec.chart, left + column + 0.3, top, column, body_height)
+        _chart(slide, slide_spec.chart, left + column + 0.3, top, column, body_height, slide_spec.action_title)
         return
     if slide_spec.layout == "two_column" and slide_spec.table is not None:
         column = (body_width - 0.3) / 2
@@ -233,7 +238,7 @@ def _render_body(slide, presentation: Presentation, slide_spec: SlideSpec) -> No
         _table(slide, slide_spec, left + column + 0.3, top, column, min(body_height, 0.45 * (len(slide_spec.table.rows) + 1) + 0.2))
         return
     if slide_spec.chart is not None and slide_spec.layout in {"chart", "appendix"}:
-        _chart(slide, slide_spec.chart, left, top, body_width, body_height)
+        _chart(slide, slide_spec.chart, left, top, body_width, body_height, slide_spec.action_title)
         return
     if slide_spec.table is not None and slide_spec.layout in {"table", "appendix"}:
         _table(slide, slide_spec, left, top, body_width, min(body_height, 0.42 * (len(slide_spec.table.rows) + 2)))
@@ -263,7 +268,7 @@ def _bullets(slide, left: float, top: float, width: float, height: float, bullet
         run.font.color.rgb = INK
 
 
-def _chart(slide, chart_spec: ChartSpec, left: float, top: float, width: float, height: float) -> None:
+def _chart(slide, chart_spec: ChartSpec, left: float, top: float, width: float, height: float, title: str = "") -> None:
     if chart_spec.kind == "waterfall":
         _waterfall(slide, chart_spec, left, top, width, height)
         return
@@ -296,17 +301,25 @@ def _chart(slide, chart_spec: ChartSpec, left: float, top: float, width: float, 
             chart.category_axis.tick_labels.font.size = Pt(12)
             chart.category_axis.tick_labels.font.color.rgb = INK
             chart.category_axis.format.line.color.rgb = RULE
+            if chart_spec.kind in {"column", "bar"}:
+                chart.value_axis.minimum_scale = 0.0 if chart_spec.axis_min is None else chart_spec.axis_min
         if chart_spec.kind in {"column", "bar"} and len(chart.series) == 1 and len(chart_spec.categories) <= 8:
             plot = chart.plots[0]
             plot.has_data_labels = True
             plot.data_labels.font.size = Pt(11)
             plot.data_labels.font.color.rgb = NAVY
             plot.data_labels.font.name = FONT
+        hits = highlight_indexes(chart_spec, title)
         for series_index, series in enumerate(chart.series):
             if len(chart.series) == 1 and chart_spec.kind in {"column", "bar", "pie"}:
                 for point_index, point in enumerate(series.points):
                     point.format.fill.solid()
-                    point.format.fill.fore_color.rgb = _POINT_COLORS[point_index % len(_POINT_COLORS)]
+                    if hits and point_index not in hits:
+                        point.format.fill.fore_color.rgb = MUTED
+                    elif hits:
+                        point.format.fill.fore_color.rgb = NAVY
+                    else:
+                        point.format.fill.fore_color.rgb = _POINT_COLORS[point_index % len(_POINT_COLORS)]
             else:
                 series.format.fill.solid()
                 series.format.fill.fore_color.rgb = _POINT_COLORS[series_index % len(_POINT_COLORS)]
@@ -389,7 +402,8 @@ def _table(slide, slide_spec: SlideSpec, left: float, top: float, width: float, 
     for row_index, row in enumerate(table_spec.rows, start=1):
         fill = PALE if row_index % 2 == 0 else WHITE
         for column, value in enumerate(row):
-            _cell(frame.cell(row_index, column), "" if value is None else str(value), fill=fill, color=INK, bold=False)
+            plain = cell_plain(value)
+            _cell(frame.cell(row_index, column), "" if plain is None else str(plain), fill=fill, color=INK, bold=False)
 
 
 def _cell(cell, text: str, *, fill: RGBColor, color: RGBColor, bold: bool) -> None:

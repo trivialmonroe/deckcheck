@@ -1,14 +1,14 @@
 {
   "tool": "deckcheck",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "target": "examples/telecom/spec.yaml",
   "status": "fail",
-  "prose_score": 25,
+  "prose_score": 22,
   "prose_band": "rewrite",
   "counts": {
-    "pass": 117,
-    "warn": 17,
-    "fail": 27
+    "pass": 201,
+    "warn": 21,
+    "fail": 40
   },
   "failures": [
     {
@@ -30,6 +30,40 @@
       "evidence": "USD/line/month"
     },
     {
+      "check_id": "CHART-AXIS",
+      "status": "fail",
+      "category": "analysis",
+      "location": "s-axis",
+      "message": "The bar axis starts at 20, which exaggerates the gap.",
+      "fix": "Remove axis_min so the axis starts at zero."
+    },
+    {
+      "check_id": "CHART-CONSISTENCY",
+      "status": "fail",
+      "category": "analysis",
+      "location": "s-direction",
+      "message": "Title and chart disagree: 20 is not above 30; Peer median (20) is not above Northline (30).",
+      "fix": "Change the title or the data so the sentence is true of the picture.",
+      "evidence": "Peer median is above Northline at $20 versus $30."
+    },
+    {
+      "check_id": "CHART-SORT",
+      "status": "fail",
+      "category": "analysis",
+      "location": "s-rank",
+      "message": "The title claims a ranking, but the bars are not sorted.",
+      "fix": "Sort categories by value, largest first.",
+      "evidence": "10, 40, 25"
+    },
+    {
+      "check_id": "CHART-TYPE",
+      "status": "fail",
+      "category": "analysis",
+      "location": "s-pie",
+      "message": "A pie with 6 slices hides the comparison. Use a bar.",
+      "fix": "Switch kind to bar. Pie is a poor fit past four slices."
+    },
+    {
       "check_id": "CLAIM-COVERAGE",
       "status": "fail",
       "category": "analysis",
@@ -38,11 +72,29 @@
       "fix": "Attach an evidence tag from the catalog and a WWHTBT condition."
     },
     {
+      "check_id": "DEC-IMPLICATION",
+      "status": "fail",
+      "category": "analysis",
+      "location": "s-overview",
+      "message": "Interesting, but the slide does not say what to do about it.",
+      "fix": "Add a recommendation, an implication, or a next step.",
+      "evidence": "Market overview"
+    },
+    {
+      "check_id": "DEC-OUTCOME",
+      "status": "fail",
+      "category": "analysis",
+      "location": "s-rec-bad",
+      "message": "This recommendation does not name a metric, a target, and a time.",
+      "fix": "Add the number, the unit, and when it has to be true.",
+      "evidence": "We should expand the footprint."
+    },
+    {
       "check_id": "LEDGER-ORPHAN",
       "status": "fail",
       "category": "analysis",
-      "location": "cond-orphan",
-      "message": "Load-bearing condition is not cited by any slide: Wholesale dark-fiber rates stay flat through FY27.",
+      "location": "cond-regulatory",
+      "message": "Load-bearing condition is not cited by any slide: The franchise approval arrives before construction starts.",
       "fix": "Put the condition on the slide that depends on it, or drop it from the ledger."
     },
     {
@@ -79,6 +131,14 @@
       "location": "s-mix",
       "message": "'capex_mix' sums to 95 percent, not 100 (tolerance 0.1).",
       "fix": "Find the missing slice or change the stated total."
+    },
+    {
+      "check_id": "PREMORTEM-GAP",
+      "status": "fail",
+      "category": "analysis",
+      "location": "cond-regulatory",
+      "message": "High-risk condition is not addressed: The franchise approval arrives before construction starts. Gap: this is a killer assumption and no slide accepts or rejects it. Test: Counsel confirms the franchise order by 1 April.",
+      "fix": "Cite this condition on a slide, or put it on the pre-mortem with the test that would resolve it."
     },
     {
       "check_id": "PRIOR-DRIFT",
@@ -185,9 +245,18 @@
       "status": "fail",
       "category": "prose",
       "location": "deck",
-      "message": "slop-guard score 5/100 (saturated).",
+      "message": "slop-guard score 10/100 (saturated).",
       "fix": "Replace 'leverage' with the specific action, result, or evidence. Cut 'seamless' unless you can name the concrete property, metric, or consequence. Replace 'paradigm' with the concrete object, event, or claim.",
-      "evidence": "words=354"
+      "evidence": "words=468"
+    },
+    {
+      "check_id": "PROSE-SLOP",
+      "status": "fail",
+      "category": "prose",
+      "location": "s-premortem",
+      "message": "slop-guard score 14/100 (saturated).",
+      "fix": "Too many elaboration colons (3 in 61 words) \u2014 use periods or restructure sentences.",
+      "evidence": "words=61"
     },
     {
       "check_id": "PROSE-SLOP",
@@ -199,6 +268,32 @@
       "evidence": "words=52"
     },
     {
+      "check_id": "SOURCE-MISMATCH",
+      "status": "fail",
+      "category": "analysis",
+      "location": "metric peer_cts",
+      "message": "Slide value 28 does not match source 'src_peer' which now reads 30.",
+      "fix": "Run deckcheck refresh to pull the source value onto the slide.",
+      "evidence": "tolerance 0.05"
+    },
+    {
+      "check_id": "SOURCE-STALE",
+      "status": "fail",
+      "category": "analysis",
+      "location": "metric capex_per_home",
+      "message": "Source 'src_capex_home' changed after the deck was built. The value is still 350, but the fingerprint does not match.",
+      "fix": "Re-read the source with deckcheck refresh before the meeting.",
+      "evidence": "built sha256:stale live sha256:e0a1ec331cf6f1b2ee71c363129854ec9e6c6b44fbdd0f421ee9b0c29b71d7e7"
+    },
+    {
+      "check_id": "SOURCE-UNBOUND",
+      "status": "fail",
+      "category": "analysis",
+      "location": "s-two",
+      "message": "bullet 1 shows 1.2e+07 with no source binding.",
+      "fix": "Add a binding to the Excel cell, CSV column, or SQL query this number comes from."
+    },
+    {
       "check_id": "STRUCT-ONE",
       "status": "fail",
       "category": "structure",
@@ -208,11 +303,27 @@
       "evidence": "Densify fiber in the top metros. Fund it from the copper harvest."
     },
     {
+      "check_id": "STRUCT-ORDER",
+      "status": "fail",
+      "category": "structure",
+      "location": "s-rec-bad",
+      "message": "A narrative slide appears after the appendix.",
+      "fix": "Move the appendix to the end."
+    },
+    {
       "check_id": "STRUCT-TITLE",
       "status": "fail",
       "category": "structure",
       "location": "s-overview",
       "message": "Title reads as a topic label: 'Market overview'.",
+      "fix": "Rewrite it as one sentence with a verb that states the takeaway."
+    },
+    {
+      "check_id": "STRUCT-TITLE",
+      "status": "fail",
+      "category": "structure",
+      "location": "s-rank",
+      "message": "Title reads as a topic label: 'Markets ranked by homes passed.'.",
       "fix": "Rewrite it as one sentence with a verb that states the takeaway."
     },
     {
@@ -276,6 +387,30 @@
       "message": "Use 'to'. Found 'in order to'.",
       "fix": "Replace with 'to'.",
       "evidence": "in order to"
+    },
+    {
+      "check_id": "PROSE-LENGTH",
+      "status": "warn",
+      "category": "prose",
+      "location": "s-premortem bullet 1",
+      "message": "Bullet is 18 words (warn over 16, fail over 22).",
+      "fix": "Cut it to one idea, or move the rest into the appendix."
+    },
+    {
+      "check_id": "PROSE-LENGTH",
+      "status": "warn",
+      "category": "prose",
+      "location": "s-premortem bullet 2",
+      "message": "Bullet is 17 words (warn over 16, fail over 22).",
+      "fix": "Cut it to one idea, or move the rest into the appendix."
+    },
+    {
+      "check_id": "PROSE-LENGTH",
+      "status": "warn",
+      "category": "prose",
+      "location": "s-premortem bullet 3",
+      "message": "Bullet is 17 words (warn over 16, fail over 22).",
+      "fix": "Cut it to one idea, or move the rest into the appendix."
     },
     {
       "check_id": "PROSE-LENGTH",
@@ -375,6 +510,14 @@
       "evidence": "Savings are expected by the finance team and the upside is significant without a figure attached to this claim in the current draft."
     },
     {
+      "check_id": "SOURCE-COVERAGE",
+      "status": "warn",
+      "category": "analysis",
+      "location": "sources",
+      "message": "9 of 61 displayed numbers are bound to a source (15%).",
+      "fix": "Bind the remaining numbers with data_sources and a binding."
+    },
+    {
       "check_id": "STRUCT-MECE",
       "status": "warn",
       "category": "structure",
@@ -436,7 +579,111 @@
       "mean": 75230101.24830443,
       "success_rate": 0.7105,
       "success_threshold": 60000000.0
-    }
+    },
+    "premortem": [
+      {
+        "id": "cond-takeup",
+        "statement": "Take-up reaches 28 percent of homes passed by month 24.",
+        "confidence": 0.35,
+        "killer": true,
+        "load_bearing": true,
+        "score": 3.1283,
+        "gap": "confidence is only 0.35, and nothing has confirmed it yet",
+        "test": "The three-metro trial shows at least 22 percent by month 12.",
+        "evidence_tag": "EV-TAKEUP"
+      },
+      {
+        "id": "cond-cts",
+        "statement": "Cost to serve is the input that moves contribution the most.",
+        "confidence": 0.7,
+        "killer": false,
+        "load_bearing": true,
+        "score": 0.8371,
+        "gap": "the deck never says what evidence would change the call",
+        "test": "Rebuild the one-way table after the cost study refresh.",
+        "evidence_tag": "EV-CTS"
+      },
+      {
+        "id": "cond-orphan",
+        "statement": "Wholesale dark-fiber rates stay flat through FY27.",
+        "confidence": 0.6,
+        "killer": false,
+        "load_bearing": true,
+        "score": 0.8,
+        "gap": "the deck never says what evidence would change the call",
+        "test": "The Q2 contract renewal prices within 3 percent of the current rate.",
+        "evidence_tag": "EV-WHOLESALE"
+      }
+    ],
+    "premortem_ranking": [
+      {
+        "id": "cond-takeup",
+        "statement": "Take-up reaches 28 percent of homes passed by month 24.",
+        "confidence": 0.35,
+        "killer": true,
+        "load_bearing": true,
+        "score": 3.1283,
+        "gap": "confidence is only 0.35, and nothing has confirmed it yet",
+        "test": "The three-metro trial shows at least 22 percent by month 12.",
+        "evidence_tag": "EV-TAKEUP"
+      },
+      {
+        "id": "cond-cts",
+        "statement": "Cost to serve is the input that moves contribution the most.",
+        "confidence": 0.7,
+        "killer": false,
+        "load_bearing": true,
+        "score": 0.8371,
+        "gap": "the deck never says what evidence would change the call",
+        "test": "Rebuild the one-way table after the cost study refresh.",
+        "evidence_tag": "EV-CTS"
+      },
+      {
+        "id": "cond-orphan",
+        "statement": "Wholesale dark-fiber rates stay flat through FY27.",
+        "confidence": 0.6,
+        "killer": false,
+        "load_bearing": true,
+        "score": 0.8,
+        "gap": "the deck never says what evidence would change the call",
+        "test": "The Q2 contract renewal prices within 3 percent of the current rate.",
+        "evidence_tag": "EV-WHOLESALE"
+      },
+      {
+        "id": "cond-arpu",
+        "statement": "Blended ARPU stays at or above $55 per line per month.",
+        "confidence": 0.75,
+        "killer": false,
+        "load_bearing": true,
+        "score": 0.6482,
+        "gap": "the deck never says what evidence would change the call",
+        "test": "The price test holds ARPU within $4 of plan after two quarters.",
+        "evidence_tag": "EV-ARPU"
+      },
+      {
+        "id": "cond-churn",
+        "statement": "Monthly churn stays near 1.1 percent.",
+        "confidence": 0.8,
+        "killer": false,
+        "load_bearing": true,
+        "score": 0.4,
+        "gap": "the deck never says what evidence would change the call",
+        "test": "Retention dashboard stays inside 0.9 to 1.3 percent for two quarters.",
+        "evidence_tag": "EV-CHURN"
+      },
+      {
+        "id": "cond-regulatory",
+        "statement": "The franchise approval arrives before construction starts.",
+        "confidence": 0.92,
+        "killer": true,
+        "load_bearing": true,
+        "score": 0.32,
+        "gap": "this is a killer assumption and no slide accepts or rejects it",
+        "test": "Counsel confirms the franchise order by 1 April.",
+        "evidence_tag": "EV-REG"
+      }
+    ],
+    "premortem_added": true
   },
   "passes": [
     {
@@ -494,10 +741,220 @@
       "message": "Bridge 'headcount' reconciles to 50 people."
     },
     {
+      "check_id": "CHART-AXIS",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-chart",
+      "message": "The bar axis starts at zero."
+    },
+    {
+      "check_id": "CHART-AXIS",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-direction",
+      "message": "The bar axis starts at zero."
+    },
+    {
+      "check_id": "CHART-AXIS",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-rank",
+      "message": "The bar axis starts at zero."
+    },
+    {
+      "check_id": "CHART-AXIS",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-tornado",
+      "message": "The bar axis starts at zero."
+    },
+    {
+      "check_id": "CHART-CONSISTENCY",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-axis",
+      "message": "The numbers and direction words in the title agree with the chart."
+    },
+    {
+      "check_id": "CHART-CONSISTENCY",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-bridge",
+      "message": "The numbers and direction words in the title agree with the chart."
+    },
+    {
+      "check_id": "CHART-CONSISTENCY",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-chart",
+      "message": "The numbers and direction words in the title agree with the chart."
+    },
+    {
+      "check_id": "CHART-CONSISTENCY",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-pie",
+      "message": "The title makes no numeric claim the chart can contradict."
+    },
+    {
+      "check_id": "CHART-CONSISTENCY",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-rank",
+      "message": "The title makes no numeric claim the chart can contradict."
+    },
+    {
+      "check_id": "CHART-CONSISTENCY",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-tornado",
+      "message": "The title makes no numeric claim the chart can contradict."
+    },
+    {
+      "check_id": "CHART-LABEL",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-axis",
+      "message": "Categories, series, and unit (USD/line/month) are labeled."
+    },
+    {
+      "check_id": "CHART-LABEL",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-bridge",
+      "message": "Categories, series, and unit (USD/line/month) are labeled."
+    },
+    {
+      "check_id": "CHART-LABEL",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-chart",
+      "message": "Categories, series, and unit (USD/line/month) are labeled."
+    },
+    {
+      "check_id": "CHART-LABEL",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-direction",
+      "message": "Categories, series, and unit (USD/line/month) are labeled."
+    },
+    {
+      "check_id": "CHART-LABEL",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-pie",
+      "message": "Categories, series, and unit (percent) are labeled."
+    },
+    {
+      "check_id": "CHART-LABEL",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-rank",
+      "message": "Categories, series, and unit (thousand homes) are labeled."
+    },
+    {
+      "check_id": "CHART-LABEL",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-tornado",
+      "message": "Categories, series, and unit (USD million) are labeled."
+    },
+    {
+      "check_id": "CHART-SORT",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-axis",
+      "message": "This chart does not claim a ranking."
+    },
+    {
+      "check_id": "CHART-SORT",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-bridge",
+      "message": "This chart does not claim a ranking."
+    },
+    {
+      "check_id": "CHART-SORT",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-chart",
+      "message": "This chart does not claim a ranking."
+    },
+    {
+      "check_id": "CHART-SORT",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-direction",
+      "message": "This chart does not claim a ranking."
+    },
+    {
+      "check_id": "CHART-SORT",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-pie",
+      "message": "This chart does not claim a ranking."
+    },
+    {
+      "check_id": "CHART-SORT",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-tornado",
+      "message": "This chart does not claim a ranking."
+    },
+    {
+      "check_id": "CHART-TYPE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-axis",
+      "message": "The column chart matches the shape of the data."
+    },
+    {
+      "check_id": "CHART-TYPE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-bridge",
+      "message": "The waterfall chart matches the shape of the data."
+    },
+    {
+      "check_id": "CHART-TYPE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-chart",
+      "message": "The column chart matches the shape of the data."
+    },
+    {
+      "check_id": "CHART-TYPE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-direction",
+      "message": "The column chart matches the shape of the data."
+    },
+    {
+      "check_id": "CHART-TYPE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-rank",
+      "message": "The bar chart matches the shape of the data."
+    },
+    {
+      "check_id": "CHART-TYPE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-tornado",
+      "message": "The column chart matches the shape of the data."
+    },
+    {
       "check_id": "CLAIM-COVERAGE",
       "status": "pass",
       "category": "analysis",
       "location": "s-ask c-ask",
+      "message": "Claim is tied to evidence and a ledger condition."
+    },
+    {
+      "check_id": "CLAIM-COVERAGE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-axis c-axis",
       "message": "Claim is tied to evidence and a ledger condition."
     },
     {
@@ -512,6 +969,13 @@
       "status": "pass",
       "category": "analysis",
       "location": "s-chart c-band",
+      "message": "Claim is tied to evidence and a ledger condition."
+    },
+    {
+      "check_id": "CLAIM-COVERAGE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-direction c-direction",
       "message": "Claim is tied to evidence and a ledger condition."
     },
     {
@@ -539,6 +1003,41 @@
       "check_id": "CLAIM-COVERAGE",
       "status": "pass",
       "category": "analysis",
+      "location": "s-pie c-pie",
+      "message": "Claim is tied to evidence and a ledger condition."
+    },
+    {
+      "check_id": "CLAIM-COVERAGE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-premortem pm-cond-cts",
+      "message": "Claim is tied to evidence and a ledger condition."
+    },
+    {
+      "check_id": "CLAIM-COVERAGE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-premortem pm-cond-orphan",
+      "message": "Claim is tied to evidence and a ledger condition."
+    },
+    {
+      "check_id": "CLAIM-COVERAGE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-premortem pm-cond-takeup",
+      "message": "Claim is tied to evidence and a ledger condition."
+    },
+    {
+      "check_id": "CLAIM-COVERAGE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-rank c-rank",
+      "message": "Claim is tied to evidence and a ledger condition."
+    },
+    {
+      "check_id": "CLAIM-COVERAGE",
+      "status": "pass",
+      "category": "analysis",
       "location": "s-summary c-summary",
       "message": "Claim is tied to evidence and a ledger condition."
     },
@@ -548,6 +1047,62 @@
       "category": "analysis",
       "location": "s-tornado c-tornado",
       "message": "Claim is tied to evidence and a ledger condition."
+    },
+    {
+      "check_id": "DEC-ASK",
+      "status": "pass",
+      "category": "analysis",
+      "location": "decision",
+      "message": "The ask is stated: Approve a 12-month pilot and hold the full build."
+    },
+    {
+      "check_id": "DEC-DEADLINE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "decision",
+      "message": "The decision date is 2026-03-15."
+    },
+    {
+      "check_id": "DEC-IMPLICATION",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-ask",
+      "message": "The slide states an implication or a next step."
+    },
+    {
+      "check_id": "DEC-IMPLICATION",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-rec-bad",
+      "message": "The slide states an implication or a next step."
+    },
+    {
+      "check_id": "DEC-LEAD",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-summary",
+      "message": "The executive summary title is the recommendation."
+    },
+    {
+      "check_id": "DEC-NEEDED",
+      "status": "pass",
+      "category": "analysis",
+      "location": "decision",
+      "message": "The decision needed is stated: Go or no-go on the pilot."
+    },
+    {
+      "check_id": "DEC-OUTCOME",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-ask",
+      "message": "The recommendation names a measurable outcome and a time."
+    },
+    {
+      "check_id": "DEC-OWNER",
+      "status": "pass",
+      "category": "analysis",
+      "location": "decision",
+      "message": "The owner is stated: Associate director, network planning"
     },
     {
       "check_id": "LAYOUT-OK",
@@ -575,6 +1130,13 @@
       "status": "pass",
       "category": "analysis",
       "location": "cond-cts",
+      "message": "Load-bearing condition is cited by a slide."
+    },
+    {
+      "check_id": "LEDGER-ORPHAN",
+      "status": "pass",
+      "category": "analysis",
+      "location": "cond-orphan",
       "message": "Load-bearing condition is cited by a slide."
     },
     {
@@ -633,7 +1195,15 @@
       "category": "structure",
       "location": "s-ask",
       "message": "Quantified slide has a source footer.",
-      "evidence": "1.1 percent, $420 million"
+      "evidence": "1.1 percent, 30 percent, $420 million"
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-axis",
+      "message": "Quantified slide has a source footer.",
+      "evidence": "$46, chart (column)"
     },
     {
       "check_id": "NUM-SOURCE",
@@ -650,6 +1220,14 @@
       "location": "s-chart",
       "message": "Quantified slide has a source footer.",
       "evidence": "$46, $22, $40, chart (column)"
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-direction",
+      "message": "Quantified slide has a source footer.",
+      "evidence": "$20, $30, chart (column)"
     },
     {
       "check_id": "NUM-SOURCE",
@@ -674,6 +1252,30 @@
       "location": "s-mix-ok",
       "message": "Quantified slide has a source footer.",
       "evidence": "100 percent, 50, 30, 20"
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-pie",
+      "message": "Quantified slide has a source footer.",
+      "evidence": "chart (pie)"
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-premortem",
+      "message": "Quantified slide has a source footer.",
+      "evidence": "28 percent, 35%, 70%, 60%"
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-rank",
+      "message": "Quantified slide has a source footer.",
+      "evidence": "chart (bar)"
     },
     {
       "check_id": "NUM-SOURCE",
@@ -716,6 +1318,27 @@
       "check_id": "NUM-SOURCE",
       "status": "pass",
       "category": "structure",
+      "location": "slide 20",
+      "message": "Rendered slide with numbers has a source footer."
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "slide 21",
+      "message": "Rendered slide with numbers has a source footer."
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
+      "location": "slide 22",
+      "message": "Rendered slide with numbers has a source footer."
+    },
+    {
+      "check_id": "NUM-SOURCE",
+      "status": "pass",
+      "category": "structure",
       "location": "slide 4",
       "message": "Rendered slide with numbers has a source footer."
     },
@@ -748,6 +1371,42 @@
       "message": "'steady_mix' sums to 100 percent."
     },
     {
+      "check_id": "PREMORTEM-GAP",
+      "status": "pass",
+      "category": "analysis",
+      "location": "cond-cts",
+      "message": "High-risk condition 'cond-cts' is addressed in the deck."
+    },
+    {
+      "check_id": "PREMORTEM-GAP",
+      "status": "pass",
+      "category": "analysis",
+      "location": "cond-orphan",
+      "message": "High-risk condition 'cond-orphan' is addressed in the deck."
+    },
+    {
+      "check_id": "PREMORTEM-GAP",
+      "status": "pass",
+      "category": "analysis",
+      "location": "cond-takeup",
+      "message": "High-risk condition 'cond-takeup' is addressed in the deck."
+    },
+    {
+      "check_id": "PREMORTEM-RANK",
+      "status": "pass",
+      "category": "analysis",
+      "location": "ledger",
+      "message": "Top risks: cond-takeup (3.1283); cond-cts (0.8371); cond-orphan (0.8)",
+      "evidence": "confidence is only 0.35, and nothing has confirmed it yet; the deck never says what evidence would change the call; the deck never says what evidence would change the call"
+    },
+    {
+      "check_id": "PREMORTEM-SLIDE",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-premortem",
+      "message": "A pre-mortem slide is in the deck."
+    },
+    {
       "check_id": "PRIOR-DRIFT",
       "status": "pass",
       "category": "analysis",
@@ -776,8 +1435,8 @@
       "status": "pass",
       "category": "prose",
       "location": "deck",
-      "message": "Flesch-Kincaid grade 7.4, reading ease 63.",
-      "evidence": "words=354"
+      "message": "Flesch-Kincaid grade 6.2, reading ease 69.",
+      "evidence": "words=468"
     },
     {
       "check_id": "PROSE-SLOP",
@@ -785,7 +1444,7 @@
       "category": "prose",
       "location": "s-ask",
       "message": "slop-guard score 100/100 (clean).",
-      "evidence": "words=34"
+      "evidence": "words=46"
     },
     {
       "check_id": "PROSE-SLOP",
@@ -818,6 +1477,14 @@
       "location": "s-overview",
       "message": "slop-guard score 100/100 (clean).",
       "evidence": "words=14"
+    },
+    {
+      "check_id": "PROSE-SLOP",
+      "status": "pass",
+      "category": "prose",
+      "location": "s-rec-bad",
+      "message": "slop-guard score 100/100 (clean).",
+      "evidence": "words=12"
     },
     {
       "check_id": "PROSE-SLOP",
@@ -901,6 +1568,13 @@
       "check_id": "SLIDE-CLAIM",
       "status": "pass",
       "category": "analysis",
+      "location": "s-axis",
+      "message": "Quantified slide has at least one claim."
+    },
+    {
+      "check_id": "SLIDE-CLAIM",
+      "status": "pass",
+      "category": "analysis",
       "location": "s-bridge",
       "message": "Quantified slide has at least one claim."
     },
@@ -909,6 +1583,13 @@
       "status": "pass",
       "category": "analysis",
       "location": "s-chart",
+      "message": "Quantified slide has at least one claim."
+    },
+    {
+      "check_id": "SLIDE-CLAIM",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-direction",
       "message": "Quantified slide has at least one claim."
     },
     {
@@ -936,6 +1617,27 @@
       "check_id": "SLIDE-CLAIM",
       "status": "pass",
       "category": "analysis",
+      "location": "s-pie",
+      "message": "Quantified slide has at least one claim."
+    },
+    {
+      "check_id": "SLIDE-CLAIM",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-premortem",
+      "message": "Quantified slide has at least one claim."
+    },
+    {
+      "check_id": "SLIDE-CLAIM",
+      "status": "pass",
+      "category": "analysis",
+      "location": "s-rank",
+      "message": "Quantified slide has at least one claim."
+    },
+    {
+      "check_id": "SLIDE-CLAIM",
+      "status": "pass",
+      "category": "analysis",
       "location": "s-summary",
       "message": "Quantified slide has at least one claim."
     },
@@ -954,12 +1656,36 @@
       "message": "Quantified slide has at least one claim."
     },
     {
+      "check_id": "SOURCE-MATCH",
+      "status": "pass",
+      "category": "analysis",
+      "location": "metric cts",
+      "message": "46 still matches 'src_cts'.",
+      "evidence": "sha256:e0a1ec331cf6f1b2ee71c363129854ec9e6c6b44fbdd0f421ee9b0c29b71d7e7"
+    },
+    {
+      "check_id": "SOURCE-MATCH",
+      "status": "pass",
+      "category": "analysis",
+      "location": "metric homes_passed",
+      "message": "1.2e+06 still matches 'src_homes'.",
+      "evidence": "sha256:d4ad7c5e24ee7dd5cf13073c9568d59b8ca75b416550801334d9375f76137bfa"
+    },
+    {
       "check_id": "STRUCT-DENSITY",
       "status": "pass",
       "category": "structure",
       "location": "s-ask",
       "message": "Text density is in range.",
-      "evidence": "words=36 bullets=2"
+      "evidence": "words=49 bullets=3"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-axis",
+      "message": "Text density is in range.",
+      "evidence": "words=13 bullets=0"
     },
     {
       "check_id": "STRUCT-DENSITY",
@@ -976,6 +1702,14 @@
       "location": "s-chart",
       "message": "Text density is in range.",
       "evidence": "words=22 bullets=0"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-direction",
+      "message": "Text density is in range.",
+      "evidence": "words=15 bullets=0"
     },
     {
       "check_id": "STRUCT-DENSITY",
@@ -1016,6 +1750,38 @@
       "location": "s-overview",
       "message": "Text density is in range.",
       "evidence": "words=14 bullets=1"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-pie",
+      "message": "Text density is in range.",
+      "evidence": "words=15 bullets=0"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-premortem",
+      "message": "Text density is in range.",
+      "evidence": "words=65 bullets=3"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-rank",
+      "message": "Text density is in range.",
+      "evidence": "words=9 bullets=0"
+    },
+    {
+      "check_id": "STRUCT-DENSITY",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-rec-bad",
+      "message": "Text density is in range.",
+      "evidence": "words=12 bullets=1"
     },
     {
       "check_id": "STRUCT-DENSITY",
@@ -1107,6 +1873,13 @@
       "check_id": "STRUCT-ONE",
       "status": "pass",
       "category": "structure",
+      "location": "s-axis",
+      "message": "Title states one message."
+    },
+    {
+      "check_id": "STRUCT-ONE",
+      "status": "pass",
+      "category": "structure",
       "location": "s-bridge",
       "message": "Title states one message."
     },
@@ -1115,6 +1888,13 @@
       "status": "pass",
       "category": "structure",
       "location": "s-chart",
+      "message": "Title states one message."
+    },
+    {
+      "check_id": "STRUCT-ONE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-direction",
       "message": "Title states one message."
     },
     {
@@ -1149,6 +1929,34 @@
       "check_id": "STRUCT-ONE",
       "status": "pass",
       "category": "structure",
+      "location": "s-pie",
+      "message": "Title states one message."
+    },
+    {
+      "check_id": "STRUCT-ONE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-premortem",
+      "message": "Title states one message."
+    },
+    {
+      "check_id": "STRUCT-ONE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-rank",
+      "message": "Title states one message."
+    },
+    {
+      "check_id": "STRUCT-ONE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-rec-bad",
+      "message": "Title states one message."
+    },
+    {
+      "check_id": "STRUCT-ONE",
+      "status": "pass",
+      "category": "structure",
       "location": "s-slop",
       "message": "Title states one message."
     },
@@ -1165,13 +1973,6 @@
       "category": "structure",
       "location": "s-tornado",
       "message": "Title states one message."
-    },
-    {
-      "check_id": "STRUCT-ORDER",
-      "status": "pass",
-      "category": "structure",
-      "location": "storyline",
-      "message": "Appendix material is at the end of the deck."
     },
     {
       "check_id": "STRUCT-SECTION",
@@ -1198,6 +1999,13 @@
       "check_id": "STRUCT-TITLE",
       "status": "pass",
       "category": "structure",
+      "location": "s-axis",
+      "message": "Action title has a verb, so it can carry the storyline."
+    },
+    {
+      "check_id": "STRUCT-TITLE",
+      "status": "pass",
+      "category": "structure",
       "location": "s-bridge",
       "message": "Action title has a verb, so it can carry the storyline."
     },
@@ -1206,6 +2014,13 @@
       "status": "pass",
       "category": "structure",
       "location": "s-chart",
+      "message": "Action title has a verb, so it can carry the storyline."
+    },
+    {
+      "check_id": "STRUCT-TITLE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-direction",
       "message": "Action title has a verb, so it can carry the storyline."
     },
     {
@@ -1227,6 +2042,27 @@
       "status": "pass",
       "category": "structure",
       "location": "s-mix-ok",
+      "message": "Action title has a verb, so it can carry the storyline."
+    },
+    {
+      "check_id": "STRUCT-TITLE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-pie",
+      "message": "Action title has a verb, so it can carry the storyline."
+    },
+    {
+      "check_id": "STRUCT-TITLE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-premortem",
+      "message": "Action title has a verb, so it can carry the storyline."
+    },
+    {
+      "check_id": "STRUCT-TITLE",
+      "status": "pass",
+      "category": "structure",
+      "location": "s-rec-bad",
       "message": "Action title has a verb, so it can carry the storyline."
     },
     {
@@ -1272,6 +2108,13 @@
       "message": "Every metric and assumption carries a source and a known evidence tag."
     },
     {
+      "check_id": "WWHTBT-KILLER",
+      "status": "pass",
+      "category": "analysis",
+      "location": "cond-regulatory",
+      "message": "Killer condition confidence is 0.92."
+    },
+    {
       "check_id": "WWHTBT-TEST",
       "status": "pass",
       "category": "analysis",
@@ -1297,6 +2140,13 @@
       "status": "pass",
       "category": "analysis",
       "location": "cond-orphan",
+      "message": "Load-bearing condition has a test."
+    },
+    {
+      "check_id": "WWHTBT-TEST",
+      "status": "pass",
+      "category": "analysis",
+      "location": "cond-regulatory",
       "message": "Load-bearing condition has a test."
     },
     {

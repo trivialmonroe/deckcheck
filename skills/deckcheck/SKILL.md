@@ -25,6 +25,7 @@ deckcheck lint deck.pptx --json
 deckcheck validate spec.yaml --json
 deckcheck benchmarks import benchmarks.yaml --db benchmarks.sqlite
 deckcheck benchmarks list --db benchmarks.sqlite --json
+deckcheck refresh spec.yaml --json
 deckcheck spec schema
 ```
 
@@ -52,6 +53,10 @@ The markdown report (`report.md`) always lists passes, warnings, and failures.
 - `WWHTBT-KILLER` / `WWHTBT-BASE` / `PAYBACK` / `SENS-TORNADO` — the case depends on a weak killer assumption, or the base case misses the hurdle.
 - `TABLE-SCHEMA` — a CSV failed its pandera schema.
 - `LAYOUT-*` — off-slide text, estimated overflow, colliding frames, type below the minimum.
+- `SOURCE-MATCH` / `SOURCE-MISMATCH` / `SOURCE-STALE` / `SOURCE-UNBOUND` / `SOURCE-COVERAGE` — a number is tied to Excel, CSV, or SQL. `deckcheck refresh` pulls the live value and re-renders.
+- `DEC-ASK` / `DEC-NEEDED` / `DEC-OWNER` / `DEC-DEADLINE` / `DEC-LEAD` / `DEC-OUTCOME` / `DEC-IMPLICATION` — the so-what. The optional judge stays off unless `decision.llm_judge` is true and a judge is passed.
+- `PREMORTEM-RANK` / `PREMORTEM-SLIDE` / `PREMORTEM-GAP` — top WWHTBT risks, the generated pre-mortem slide, and any high-risk condition still uncited.
+- `CHART-TYPE` / `CHART-CONSISTENCY` / `CHART-SORT` / `CHART-AXIS` / `CHART-LABEL` — chart fit, title versus data, sort, a zero baseline, and labels. The renderer highlights the bar named by the first number in the title.
 
 ## Adding a rule or a benchmark
 

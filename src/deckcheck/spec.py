@@ -13,8 +13,9 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 
 from deckcheck.models import DeckcheckError
 
-Layout = Literal["title", "section", "summary", "bullets", "chart", "table", "two_column", "appendix"]
+Layout = Literal["title", "section", "summary", "bullets", "chart", "table", "two_column", "appendix", "premortem"]
 ChartKind = Literal["bar", "column", "line", "waterfall", "pie"]
+SlideRole = Literal["content", "recommendation", "interesting", "premortem"]
 
 
 class SpecModel(BaseModel):
@@ -126,6 +127,7 @@ class Metric(SpecModel):
     )
     require_benchmark: bool = False
     prior_tolerance: float | None = None
+    binding: NumberBinding | None = None
 
     @field_validator("value")
     @classmethod
@@ -208,9 +210,50 @@ class LedgerCondition(SpecModel):
     input_key: str | None = None
 
 
+class SourceSnapshot(SpecModel):
+    value: float
+    fingerprint: str
+    captured_at: str
+
+
+class NumberBinding(SpecModel):
+    """Ties one displayed number to a data source, plus the fingerprint captured at build."""
+
+    source: str
+    tolerance: float = 0.01
+    snapshot: SourceSnapshot | None = None
+
+
+class DataSource(SpecModel):
+    id: str
+    kind: Literal["excel", "csv", "sql"]
+    path: str | None = None
+    ref: str | None = Field(default=None, description="Excel cell (Sheet!C4) or defined name.")
+    row: int | None = None
+    column: str | None = None
+    match: dict[str, str] | None = None
+    url: str | None = None
+    query: str | None = None
+
+
+class DecisionSpec(SpecModel):
+    ask: str = ""
+    needed: str = ""
+    owner: str = ""
+    deadline: str = ""
+    recommendation: str = ""
+    llm_judge: bool = False
+
+
+class PremortemSpec(SpecModel):
+    auto: bool = True
+    limit: int = 3
+
+
 class Bullet(SpecModel):
     text: str
     metric_refs: list[str] = Field(default_factory=list)
+    binding: NumberBinding | None = None
 
     @model_validator(mode="before")
     @classmethod
@@ -244,6 +287,7 @@ class ChartSeries(SpecModel):
     name: str
     values: list[float]
     unit: str | None = None
+    bindings: list[NumberBinding | None] = Field(default_factory=list)
 
 
 class ChartSpec(SpecModel):
@@ -253,12 +297,16 @@ class ChartSpec(SpecModel):
     unit: str
     title: str | None = None
     waterfall_totals: list[bool] | None = None
+    axis_min: float | None = Field(default=None, description="Bar and column charts should leave this unset so the axis starts at zero.")
+    highlight: bool = True
 
     @model_validator(mode="after")
     def _lengths(self) -> ChartSpec:
         for series in self.series:
             if len(series.values) != len(self.categories):
                 raise ValueError(f"series '{series.name}' does not match the category count")
+            if series.bindings and len(series.bindings) != len(series.values):
+                raise ValueError(f"series '{series.name}' bindings must align with its values")
         if self.waterfall_totals is not None and len(self.waterfall_totals) != len(self.categories):
             raise ValueError("waterfall_totals must have one flag per category")
         if self.kind == "waterfall" and len(self.series) != 1:
@@ -266,9 +314,27 @@ class ChartSpec(SpecModel):
         return self
 
 
+class CellValue(SpecModel):
+    value: str | int | float | None = None
+    binding: NumberBinding | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def _plain(cls, value: object) -> object:
+        if isinstance(value, (str, int, float)) or value is None:
+            return {"value": value}
+        return value
+
+
+def cell_plain(cell: CellValue | str | int | float | None) -> str | int | float | None:
+    if isinstance(cell, CellValue):
+        return cell.value
+    return cell
+
+
 class TableSpec(SpecModel):
     columns: list[str] = Field(min_length=1)
-    rows: list[list[str | int | float | None]]
+    rows: list[list[CellValue]]
     unit: str | None = None
 
     @model_validator(mode="after")
@@ -310,6 +376,9 @@ class SlideSpec(SpecModel):
         default=True,
         description="False for section labels and source dumps that are not part of the ghost deck.",
     )
+    role: SlideRole = "content"
+    require_bindings: bool = False
+    title_binding: NumberBinding | None = None
 
 
 class ColumnRule(SpecModel):
@@ -347,6 +416,9 @@ class DeckSpec(SpecModel):
     percent_groups: list[PercentGroup] = Field(default_factory=list)
     model: AnalysisModel | None = None
     ledger: list[LedgerCondition] = Field(default_factory=list)
+    decision: DecisionSpec = Field(default_factory=DecisionSpec)
+    premortem: PremortemSpec = Field(default_factory=PremortemSpec)
+    data_sources: list[DataSource] = Field(default_factory=list)
     slides: list[SlideSpec] = Field(min_length=1)
     benchmarks_file: str | None = None
     prior_specs: list[PriorRef] = Field(default_factory=list)
@@ -364,6 +436,9 @@ class DeckSpec(SpecModel):
         _unique("evidence tag", [item.tag for item in self.evidence])
         _unique("claim", [claim.id for slide in self.slides for claim in slide.claims])
         _unique("section", [item.id for item in self.storyline.sections])
+        _unique("data source", [item.id for item in self.data_sources])
+        known_sources = {item.id for item in self.data_sources}
+        _check_binding(self, known_sources)
 
         metrics = {item.id for item in self.metrics}
         assumptions = {item.id for item in self.assumptions}
@@ -404,6 +479,27 @@ class DeckSpec(SpecModel):
             if table.schema_name not in self.table_schemas:
                 raise ValueError(f"data table '{table.id}' references unknown schema '{table.schema_name}'")
         return self
+
+
+def _check_binding(spec: DeckSpec, known: set[str]) -> None:
+    def require(binding: NumberBinding | None, where: str) -> None:
+        if binding is not None and binding.source not in known:
+            raise ValueError(f"{where} cites unknown data source '{binding.source}'")
+
+    for metric in spec.metrics:
+        require(metric.binding, f"metric '{metric.id}'")
+    for slide in spec.slides:
+        require(slide.title_binding, f"slide '{slide.id}' title")
+        for bullet in slide.bullets:
+            require(bullet.binding, f"slide '{slide.id}'")
+        if slide.chart:
+            for series in slide.chart.series:
+                for binding in series.bindings:
+                    require(binding, f"slide '{slide.id}' series '{series.name}'")
+        if slide.table:
+            for row in slide.table.rows:
+                for cell in row:
+                    require(cell.binding, f"slide '{slide.id}' table")
 
 
 def _unique(label: str, values: list[str]) -> None:

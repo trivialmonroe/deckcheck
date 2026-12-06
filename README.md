@@ -40,6 +40,7 @@ deckcheck benchmarks add --db benchmarks.sqlite --metric cost_to_serve --unit US
   --low 22 --typical 32 --high 40 --segment consumer --source "Public composite" --date 2025-06-01
 deckcheck benchmarks list --db benchmarks.sqlite --json
 deckcheck benchmarks ingest prior.yaml --db benchmarks.sqlite --label "FY25 plan"
+deckcheck refresh examples/telecom/spec.yaml --out-dir /tmp/deck
 deckcheck draft "peer cost to serve is $18 per line below our run-rate"
 deckcheck spec schema
 python -m deckcheck.mcp_server
@@ -88,6 +89,10 @@ flowchart LR
 | Structure | Titles tell the story, one message per slide, section overlap, density, numbers have sources. |
 | Layout | Off-slide frames, estimated overflow, colliding text, minimum type size. |
 | Analysis | Benchmark bands with pint conversion, prior-analysis drift, bridge and percent reconciliation, WWHTBT ledger, break-even, one-way tornado, seeded Monte Carlo, pandera tables. |
+| Sources | Excel, CSV, and SQL bindings. Validate re-reads them and fails on a mismatch or a stale fingerprint. |
+| Decision | Ask, decision, owner, date, a summary that leads with the recommendation, and a measurable outcome on every recommendation. |
+| Pre-mortem | Top WWHTBT risks, rendered as an appendix slide, with a failure when a high-risk condition is still uncited. |
+| Charts | Chart-type fit, title-versus-data, sort, zero baseline, labels, and a highlight on the bar the title is about. |
 
 Speaker notes record the metric ids, evidence tags, and ledger ids for the slide.
 
@@ -206,6 +211,61 @@ The formula evaluator allows arithmetic and `min`, `max`, `abs`. It rejects attr
 
 Bridges must satisfy `start + sum(deltas) ≈ end` within `tolerance`. If the slide is a waterfall, its series must match the bridge. Percent groups must sum to `expected_total`.
 
+## Numbers tied to a source
+
+```yaml
+data_sources:
+  - id: src_cts
+    kind: excel          # excel, csv, or sql
+    path: data/model.xlsx
+    ref: CostToServe     # cell Sheet!C4 or a defined name
+  - id: src_peer
+    kind: csv
+    path: data/actuals.csv
+    column: value
+    match: {metric: peer_cts}
+  - id: src_homes
+    kind: sql
+    url: sqlite:///data/facts.sqlite
+    query: "SELECT homes FROM footprint WHERE year = 2026"
+metrics:
+  - id: cts
+    value: 46
+    binding:
+      source: src_cts
+      tolerance: 0.05
+      snapshot:          # written by build or refresh
+        value: 46
+        fingerprint: sha256:…
+        captured_at: "2026-03-01T00:00:00+00:00"
+```
+
+A bullet, a chart point (`series.bindings`), a table cell (`{value: 45, binding: {source: …}}`), or a title (`title_binding`) can carry the same binding. `deckcheck validate` re-reads the file or query. `SOURCE-MISMATCH` fails when the live value moved. `SOURCE-STALE` fails when the fingerprint changed even if the value did not. `SOURCE-COVERAGE` reports how many displayed numbers are bound. A slide with `require_bindings: true` fails `SOURCE-UNBOUND` for each unbound number.
+
+SQL bindings accept a single `SELECT`. `deckcheck refresh` writes the live values back into the spec (a sibling `spec.refreshed.yaml`, or the spec itself with `--in-place`), updates fingerprints, re-renders, and lists what changed as `SOURCE-REFRESH`.
+
+## So-what
+
+```yaml
+decision:
+  ask: Approve a 12-month pilot and hold the full build.
+  needed: Go or no-go on the pilot.
+  owner: Associate director, network planning
+  deadline: "2026-03-15"
+  recommendation: The plan misses a six-year payback unless take-up rises above 30 percent.
+  llm_judge: false
+```
+
+`DEC-ASK`, `DEC-NEEDED`, `DEC-OWNER`, and `DEC-DEADLINE` fail when the field is empty and the prose does not imply it. `DEC-LEAD` fails when the executive-summary title is not that recommendation. A recommendation slide (role `recommendation`, or a title that says "approve" or "we should") must name a number and a time (`DEC-OUTCOME`). A slide titled like an overview, or marked `role: interesting`, fails `DEC-IMPLICATION` when it never says what to do. Set `llm_judge: true` and pass a `DecisionJudge` to `build` or `validate` for borderline slides. With no judge, the heuristic stands and `DEC-JUDGE` warns.
+
+## Pre-mortem
+
+Conditions are scored `(1 - confidence) × load`, with extra weight for a killer flag and for tornado swing on `input_key`. The top three become an appendix slide (`premortem.auto`, on by default) titled as the three ways the case is wrong, each with the evidence gap and the test. `PREMORTEM-GAP` fails when a killer, or any top-three risk, is still not cited by a claim. Cite it on a decision slide, or leave the generated pre-mortem in the deck.
+
+## Charts that make the point
+
+A change or a bridge wants a waterfall. A ranking wants a sorted bar. A trend wants a line. A part-to-whole wants a bar, and a pie past four slices fails `CHART-TYPE`. `CHART-CONSISTENCY` checks that numbers and words such as above, below, and largest agree with the series. `CHART-SORT` fails an unsorted ranking. `CHART-AXIS` fails a bar or column whose `axis_min` is not zero; the renderer starts at zero unless you set `axis_min`. `CHART-LABEL` requires a unit, category names, and series names. On a column, bar, or pie, the bar matching the first number in the action title stays navy and the rest are muted.
+
 Input CSVs use a small schema in the spec, checked with pandera:
 
 ```yaml
@@ -251,10 +311,16 @@ data_tables:
 | Wholesale-rates condition cited by no slide | `LEDGER-ORPHAN` fail |
 | Base contribution $64.5 million versus a $70 million hurdle; payback 6.51 years | `WWHTBT-BASE` and `PAYBACK` fail. Tornado's largest swing is cost to serve. |
 | `data/builds.csv` has take-up 1.4 | `TABLE-SCHEMA` fail. `data/pilot.csv` passes. |
+| Cost to serve bound to `CostToServe` in `data/model.xlsx` | `SOURCE-MATCH` pass. Peer CSV reads 30 against a slide value of 28: `SOURCE-MISMATCH`. Capex per home fingerprint is stale: `SOURCE-STALE`. The $12 million upside has `require_bindings` and no binding: `SOURCE-UNBOUND`. |
+| Decision block filled; summary title is the recommendation | `DEC-ASK`, `DEC-LEAD` pass. "We should expand the footprint" has no target or date: `DEC-OUTCOME` fail. "Market overview" has no implication: `DEC-IMPLICATION` fail. |
+| Pre-mortem auto slide cites the top three risks | `PREMORTEM-SLIDE` pass. Franchise approval is a killer outside that top three and is uncited: `PREMORTEM-GAP` fail. |
+| Six-slice pie, unsorted ranking, title that says peer is above Northline, axis starting at 20 | `CHART-TYPE`, `CHART-SORT`, `CHART-CONSISTENCY`, `CHART-AXIS` fail. The cost-to-serve column chart passes and highlights $46. |
 | Section intents that repeat each other | `STRUCT-MECE` warn |
 | `examples/telecom/bad_layout.pptx` | `deckcheck lint` reports overflow, collision, off-slide text, and 8 pt type. The generated deck itself passes `LAYOUT-OK`. |
 
 Full report: [examples/telecom/out/report.md](examples/telecom/out/report.md). Failures only: [examples/telecom/out/report.failures.json](examples/telecom/out/report.failures.json). Layout fixture report: [examples/telecom/out/layout-report.md](examples/telecom/out/layout-report.md).
+
+![Pre-mortem slide](docs/premortem-slide.png)
 
 ![Summary slide](docs/summary-slide.png)
 
@@ -283,6 +349,8 @@ Dependencies, not vendored copies. Licenses checked against the upstream license
 | [textstat](https://github.com/textstat/textstat) | Flesch-Kincaid grade and reading ease, behind `Finding` | MIT |
 | [proselint](https://github.com/amperser/proselint) 0.16 | Prose checks, behind `Finding`. PyPI license text is the BSD-3-Clause terms. | BSD-3-Clause |
 | [slop-guard](https://github.com/eric-tramel/slop-guard) 0.5 | `analyze_text` score and violations, behind `Finding` | MIT |
+| [openpyxl](https://foss.heptapod.net/openpyxl/openpyxl) | Read Excel cells and named ranges for source bindings | MIT |
+| [SQLAlchemy](https://www.sqlalchemy.org/) | Run a single SELECT for a SQL binding, including sqlite URLs | MIT |
 
 Not used as dependencies, and why:
 

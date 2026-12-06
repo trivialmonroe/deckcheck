@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "deckcheck"
-version = "0.1.0"
+version = "0.2.0"
 description = "Build, lint, and validate executive analysis slides. Deterministic checks first; an LLM is optional."
 readme = "README.md"
 requires-python = ">=3.11"
@@ -32,6 +32,8 @@ dependencies = [
     "textstat>=0.7",
     "proselint>=0.14",
     "slop-guard>=0.5",
+    "openpyxl>=3.1",
+    "sqlalchemy>=2.0",
 ]
 
 [project.optional-dependencies]

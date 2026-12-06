@@ -1,15 +1,15 @@
 # Deckcheck report — examples/telecom/spec.yaml
 
 Status: **FAIL**
-Prose score: **25/100** (rewrite)
+Prose score: **22/100** (rewrite)
 
 ## Summary
 
 | Status | Count |
 | --- | ---: |
-| pass | 117 |
-| warn | 17 |
-| fail | 27 |
+| pass | 201 |
+| warn | 21 |
+| fail | 40 |
 
 ## Failures
 
@@ -29,15 +29,59 @@ Evidence: USD/line/month
 
 Fix: Correct the end point or one of the steps before the slide is shown.
 
+### CHART-AXIS `s-axis`
+
+The bar axis starts at 20, which exaggerates the gap.
+
+Fix: Remove axis_min so the axis starts at zero.
+
+### CHART-CONSISTENCY `s-direction`
+
+Title and chart disagree: 20 is not above 30; Peer median (20) is not above Northline (30).
+
+Evidence: Peer median is above Northline at $20 versus $30.
+
+Fix: Change the title or the data so the sentence is true of the picture.
+
+### CHART-SORT `s-rank`
+
+The title claims a ranking, but the bars are not sorted.
+
+Evidence: 10, 40, 25
+
+Fix: Sort categories by value, largest first.
+
+### CHART-TYPE `s-pie`
+
+A pie with 6 slices hides the comparison. Use a bar.
+
+Fix: Switch kind to bar. Pie is a poor fit past four slices.
+
 ### CLAIM-COVERAGE `s-two c-upside`
 
 Claim 'Upside of $12 million' has no evidence tag and no ledger condition.
 
 Fix: Attach an evidence tag from the catalog and a WWHTBT condition.
 
-### LEDGER-ORPHAN `cond-orphan`
+### DEC-IMPLICATION `s-overview`
 
-Load-bearing condition is not cited by any slide: Wholesale dark-fiber rates stay flat through FY27.
+Interesting, but the slide does not say what to do about it.
+
+Evidence: Market overview
+
+Fix: Add a recommendation, an implication, or a next step.
+
+### DEC-OUTCOME `s-rec-bad`
+
+This recommendation does not name a metric, a target, and a time.
+
+Evidence: We should expand the footprint.
+
+Fix: Add the number, the unit, and when it has to be true.
+
+### LEDGER-ORPHAN `cond-regulatory`
+
+Load-bearing condition is not cited by any slide: The franchise approval arrives before construction starts.
 
 Fix: Put the condition on the slide that depends on it, or drop it from the ledger.
 
@@ -70,6 +114,12 @@ Fix: Lower capex or raise the annual contribution before this goes to the commit
 'capex_mix' sums to 95 percent, not 100 (tolerance 0.1).
 
 Fix: Find the missing slice or change the stated total.
+
+### PREMORTEM-GAP `cond-regulatory`
+
+High-risk condition is not addressed: The franchise approval arrives before construction starts. Gap: this is a killer assumption and no slide accepts or rejects it. Test: Counsel confirms the franchise order by 1 April.
+
+Fix: Cite this condition on a slide, or put it on the pre-mortem with the test that would resolve it.
 
 ### PRIOR-DRIFT `cts`
 
@@ -153,11 +203,19 @@ Evidence: unlock
 
 ### PROSE-SLOP `deck`
 
-slop-guard score 5/100 (saturated).
+slop-guard score 10/100 (saturated).
 
-Evidence: words=354
+Evidence: words=468
 
 Fix: Replace 'leverage' with the specific action, result, or evidence. Cut 'seamless' unless you can name the concrete property, metric, or consequence. Replace 'paradigm' with the concrete object, event, or claim.
+
+### PROSE-SLOP `s-premortem`
+
+slop-guard score 14/100 (saturated).
+
+Evidence: words=61
+
+Fix: Too many elaboration colons (3 in 61 words) — use periods or restructure sentences.
 
 ### PROSE-SLOP `s-slop`
 
@@ -167,6 +225,28 @@ Evidence: words=52
 
 Fix: Replace 'leverage' with the specific action, result, or evidence. Cut 'seamless' unless you can name the concrete property, metric, or consequence. Replace 'paradigm' with the concrete object, event, or claim.
 
+### SOURCE-MISMATCH `metric peer_cts`
+
+Slide value 28 does not match source 'src_peer' which now reads 30.
+
+Evidence: tolerance 0.05
+
+Fix: Run deckcheck refresh to pull the source value onto the slide.
+
+### SOURCE-STALE `metric capex_per_home`
+
+Source 'src_capex_home' changed after the deck was built. The value is still 350, but the fingerprint does not match.
+
+Evidence: built sha256:stale live sha256:e0a1ec331cf6f1b2ee71c363129854ec9e6c6b44fbdd0f421ee9b0c29b71d7e7
+
+Fix: Re-read the source with deckcheck refresh before the meeting.
+
+### SOURCE-UNBOUND `s-two`
+
+bullet 1 shows 1.2e+07 with no source binding.
+
+Fix: Add a binding to the Excel cell, CSV column, or SQL query this number comes from.
+
 ### STRUCT-ONE `s-two`
 
 The title carries more than one sentence. Split the slide.
@@ -175,9 +255,21 @@ Evidence: Densify fiber in the top metros. Fund it from the copper harvest.
 
 Fix: Keep one takeaway in the title and move the second to its own slide.
 
+### STRUCT-ORDER `s-rec-bad`
+
+A narrative slide appears after the appendix.
+
+Fix: Move the appendix to the end.
+
 ### STRUCT-TITLE `s-overview`
 
 Title reads as a topic label: 'Market overview'.
+
+Fix: Rewrite it as one sentence with a verb that states the takeaway.
+
+### STRUCT-TITLE `s-rank`
+
+Title reads as a topic label: 'Markets ranked by homes passed.'.
 
 Fix: Rewrite it as one sentence with a verb that states the takeaway.
 
@@ -232,6 +324,24 @@ Use 'to'. Found 'in order to'.
 Evidence: in order to
 
 Fix: Replace with 'to'.
+
+### PROSE-LENGTH `s-premortem bullet 1`
+
+Bullet is 18 words (warn over 16, fail over 22).
+
+Fix: Cut it to one idea, or move the rest into the appendix.
+
+### PROSE-LENGTH `s-premortem bullet 2`
+
+Bullet is 17 words (warn over 16, fail over 22).
+
+Fix: Cut it to one idea, or move the rest into the appendix.
+
+### PROSE-LENGTH `s-premortem bullet 3`
+
+Bullet is 17 words (warn over 16, fail over 22).
+
+Fix: Cut it to one idea, or move the rest into the appendix.
 
 ### PROSE-LENGTH `s-slop bullet 1`
 
@@ -307,6 +417,12 @@ Evidence: Savings are expected by the finance team and the upside is significant
 
 Fix: Put the quantity and the unit in the same sentence.
 
+### SOURCE-COVERAGE `sources`
+
+9 of 61 displayed numbers are bound to a source (15%).
+
+Fix: Bind the remaining numbers with data_sources and a binding.
+
 ### STRUCT-MECE `situation/complication`
 
 Section intents overlap (Jaccard 0.71). Separate what each section is allowed to argue.
@@ -353,7 +469,127 @@ Waterfall on 's-bridge' matches bridge 'cts_bridge'.
 
 Bridge 'headcount' reconciles to 50 people.
 
+### CHART-AXIS `s-chart`
+
+The bar axis starts at zero.
+
+### CHART-AXIS `s-direction`
+
+The bar axis starts at zero.
+
+### CHART-AXIS `s-rank`
+
+The bar axis starts at zero.
+
+### CHART-AXIS `s-tornado`
+
+The bar axis starts at zero.
+
+### CHART-CONSISTENCY `s-axis`
+
+The numbers and direction words in the title agree with the chart.
+
+### CHART-CONSISTENCY `s-bridge`
+
+The numbers and direction words in the title agree with the chart.
+
+### CHART-CONSISTENCY `s-chart`
+
+The numbers and direction words in the title agree with the chart.
+
+### CHART-CONSISTENCY `s-pie`
+
+The title makes no numeric claim the chart can contradict.
+
+### CHART-CONSISTENCY `s-rank`
+
+The title makes no numeric claim the chart can contradict.
+
+### CHART-CONSISTENCY `s-tornado`
+
+The title makes no numeric claim the chart can contradict.
+
+### CHART-LABEL `s-axis`
+
+Categories, series, and unit (USD/line/month) are labeled.
+
+### CHART-LABEL `s-bridge`
+
+Categories, series, and unit (USD/line/month) are labeled.
+
+### CHART-LABEL `s-chart`
+
+Categories, series, and unit (USD/line/month) are labeled.
+
+### CHART-LABEL `s-direction`
+
+Categories, series, and unit (USD/line/month) are labeled.
+
+### CHART-LABEL `s-pie`
+
+Categories, series, and unit (percent) are labeled.
+
+### CHART-LABEL `s-rank`
+
+Categories, series, and unit (thousand homes) are labeled.
+
+### CHART-LABEL `s-tornado`
+
+Categories, series, and unit (USD million) are labeled.
+
+### CHART-SORT `s-axis`
+
+This chart does not claim a ranking.
+
+### CHART-SORT `s-bridge`
+
+This chart does not claim a ranking.
+
+### CHART-SORT `s-chart`
+
+This chart does not claim a ranking.
+
+### CHART-SORT `s-direction`
+
+This chart does not claim a ranking.
+
+### CHART-SORT `s-pie`
+
+This chart does not claim a ranking.
+
+### CHART-SORT `s-tornado`
+
+This chart does not claim a ranking.
+
+### CHART-TYPE `s-axis`
+
+The column chart matches the shape of the data.
+
+### CHART-TYPE `s-bridge`
+
+The waterfall chart matches the shape of the data.
+
+### CHART-TYPE `s-chart`
+
+The column chart matches the shape of the data.
+
+### CHART-TYPE `s-direction`
+
+The column chart matches the shape of the data.
+
+### CHART-TYPE `s-rank`
+
+The bar chart matches the shape of the data.
+
+### CHART-TYPE `s-tornado`
+
+The column chart matches the shape of the data.
+
 ### CLAIM-COVERAGE `s-ask c-ask`
+
+Claim is tied to evidence and a ledger condition.
+
+### CLAIM-COVERAGE `s-axis c-axis`
 
 Claim is tied to evidence and a ledger condition.
 
@@ -362,6 +598,10 @@ Claim is tied to evidence and a ledger condition.
 Claim is tied to evidence and a ledger condition.
 
 ### CLAIM-COVERAGE `s-chart c-band`
+
+Claim is tied to evidence and a ledger condition.
+
+### CLAIM-COVERAGE `s-direction c-direction`
 
 Claim is tied to evidence and a ledger condition.
 
@@ -377,6 +617,26 @@ Claim is tied to evidence and a ledger condition.
 
 Claim is tied to evidence and a ledger condition.
 
+### CLAIM-COVERAGE `s-pie c-pie`
+
+Claim is tied to evidence and a ledger condition.
+
+### CLAIM-COVERAGE `s-premortem pm-cond-cts`
+
+Claim is tied to evidence and a ledger condition.
+
+### CLAIM-COVERAGE `s-premortem pm-cond-orphan`
+
+Claim is tied to evidence and a ledger condition.
+
+### CLAIM-COVERAGE `s-premortem pm-cond-takeup`
+
+Claim is tied to evidence and a ledger condition.
+
+### CLAIM-COVERAGE `s-rank c-rank`
+
+Claim is tied to evidence and a ledger condition.
+
 ### CLAIM-COVERAGE `s-summary c-summary`
 
 Claim is tied to evidence and a ledger condition.
@@ -384,6 +644,38 @@ Claim is tied to evidence and a ledger condition.
 ### CLAIM-COVERAGE `s-tornado c-tornado`
 
 Claim is tied to evidence and a ledger condition.
+
+### DEC-ASK `decision`
+
+The ask is stated: Approve a 12-month pilot and hold the full build.
+
+### DEC-DEADLINE `decision`
+
+The decision date is 2026-03-15.
+
+### DEC-IMPLICATION `s-ask`
+
+The slide states an implication or a next step.
+
+### DEC-IMPLICATION `s-rec-bad`
+
+The slide states an implication or a next step.
+
+### DEC-LEAD `s-summary`
+
+The executive summary title is the recommendation.
+
+### DEC-NEEDED `decision`
+
+The decision needed is stated: Go or no-go on the pilot.
+
+### DEC-OUTCOME `s-ask`
+
+The recommendation names a measurable outcome and a time.
+
+### DEC-OWNER `decision`
+
+The owner is stated: Associate director, network planning
 
 ### LAYOUT-OK `northline-fiber-densification.pptx`
 
@@ -398,6 +690,10 @@ Load-bearing condition is cited by a slide.
 Load-bearing condition is cited by a slide.
 
 ### LEDGER-ORPHAN `cond-cts`
+
+Load-bearing condition is cited by a slide.
+
+### LEDGER-ORPHAN `cond-orphan`
 
 Load-bearing condition is cited by a slide.
 
@@ -435,7 +731,13 @@ Model input 'takeup' matches the cited metric.
 
 Quantified slide has a source footer.
 
-Evidence: 1.1 percent, $420 million
+Evidence: 1.1 percent, 30 percent, $420 million
+
+### NUM-SOURCE `s-axis`
+
+Quantified slide has a source footer.
+
+Evidence: $46, chart (column)
 
 ### NUM-SOURCE `s-bridge`
 
@@ -448,6 +750,12 @@ Evidence: $26, chart (waterfall)
 Quantified slide has a source footer.
 
 Evidence: $46, $22, $40, chart (column)
+
+### NUM-SOURCE `s-direction`
+
+Quantified slide has a source footer.
+
+Evidence: $20, $30, chart (column)
 
 ### NUM-SOURCE `s-gap`
 
@@ -466,6 +774,24 @@ Evidence: 95 percent, 45, 30, 20
 Quantified slide has a source footer.
 
 Evidence: 100 percent, 50, 30, 20
+
+### NUM-SOURCE `s-pie`
+
+Quantified slide has a source footer.
+
+Evidence: chart (pie)
+
+### NUM-SOURCE `s-premortem`
+
+Quantified slide has a source footer.
+
+Evidence: 28 percent, 35%, 70%, 60%
+
+### NUM-SOURCE `s-rank`
+
+Quantified slide has a source footer.
+
+Evidence: chart (bar)
 
 ### NUM-SOURCE `s-summary`
 
@@ -491,6 +817,18 @@ Rendered slide with numbers has a source footer.
 
 Rendered slide with numbers has a source footer.
 
+### NUM-SOURCE `slide 20`
+
+Rendered slide with numbers has a source footer.
+
+### NUM-SOURCE `slide 21`
+
+Rendered slide with numbers has a source footer.
+
+### NUM-SOURCE `slide 22`
+
+Rendered slide with numbers has a source footer.
+
 ### NUM-SOURCE `slide 4`
 
 Rendered slide with numbers has a source footer.
@@ -510,6 +848,28 @@ Rendered slide with numbers has a source footer.
 ### PCT-SUM `s-mix-ok`
 
 'steady_mix' sums to 100 percent.
+
+### PREMORTEM-GAP `cond-cts`
+
+High-risk condition 'cond-cts' is addressed in the deck.
+
+### PREMORTEM-GAP `cond-orphan`
+
+High-risk condition 'cond-orphan' is addressed in the deck.
+
+### PREMORTEM-GAP `cond-takeup`
+
+High-risk condition 'cond-takeup' is addressed in the deck.
+
+### PREMORTEM-RANK `ledger`
+
+Top risks: cond-takeup (3.1283); cond-cts (0.8371); cond-orphan (0.8)
+
+Evidence: confidence is only 0.35, and nothing has confirmed it yet; the deck never says what evidence would change the call; the deck never says what evidence would change the call
+
+### PREMORTEM-SLIDE `s-premortem`
+
+A pre-mortem slide is in the deck.
 
 ### PRIOR-DRIFT `arpu`
 
@@ -531,15 +891,15 @@ Evidence: now 0.28 fraction; prior 0.27 fraction (0.27 fraction) in 'FY25 plan'
 
 ### PROSE-READABILITY `deck`
 
-Flesch-Kincaid grade 7.4, reading ease 63.
+Flesch-Kincaid grade 6.2, reading ease 69.
 
-Evidence: words=354
+Evidence: words=468
 
 ### PROSE-SLOP `s-ask`
 
 slop-guard score 100/100 (clean).
 
-Evidence: words=34
+Evidence: words=46
 
 ### PROSE-SLOP `s-bridge`
 
@@ -564,6 +924,12 @@ Evidence: words=43
 slop-guard score 100/100 (clean).
 
 Evidence: words=14
+
+### PROSE-SLOP `s-rec-bad`
+
+slop-guard score 100/100 (clean).
+
+Evidence: words=12
 
 ### PROSE-SLOP `s-sec-comp`
 
@@ -621,11 +987,19 @@ Evidence: cts=80.64 million; arpu=60.48 million; takeup=41.47 million; homes_pas
 
 Quantified slide has at least one claim.
 
+### SLIDE-CLAIM `s-axis`
+
+Quantified slide has at least one claim.
+
 ### SLIDE-CLAIM `s-bridge`
 
 Quantified slide has at least one claim.
 
 ### SLIDE-CLAIM `s-chart`
+
+Quantified slide has at least one claim.
+
+### SLIDE-CLAIM `s-direction`
 
 Quantified slide has at least one claim.
 
@@ -641,6 +1015,18 @@ Quantified slide has at least one claim.
 
 Quantified slide has at least one claim.
 
+### SLIDE-CLAIM `s-pie`
+
+Quantified slide has at least one claim.
+
+### SLIDE-CLAIM `s-premortem`
+
+Quantified slide has at least one claim.
+
+### SLIDE-CLAIM `s-rank`
+
+Quantified slide has at least one claim.
+
 ### SLIDE-CLAIM `s-summary`
 
 Quantified slide has at least one claim.
@@ -653,11 +1039,29 @@ Quantified slide has at least one claim.
 
 Quantified slide has at least one claim.
 
+### SOURCE-MATCH `metric cts`
+
+46 still matches 'src_cts'.
+
+Evidence: sha256:e0a1ec331cf6f1b2ee71c363129854ec9e6c6b44fbdd0f421ee9b0c29b71d7e7
+
+### SOURCE-MATCH `metric homes_passed`
+
+1.2e+06 still matches 'src_homes'.
+
+Evidence: sha256:d4ad7c5e24ee7dd5cf13073c9568d59b8ca75b416550801334d9375f76137bfa
+
 ### STRUCT-DENSITY `s-ask`
 
 Text density is in range.
 
-Evidence: words=36 bullets=2
+Evidence: words=49 bullets=3
+
+### STRUCT-DENSITY `s-axis`
+
+Text density is in range.
+
+Evidence: words=13 bullets=0
 
 ### STRUCT-DENSITY `s-bridge`
 
@@ -670,6 +1074,12 @@ Evidence: words=23 bullets=0
 Text density is in range.
 
 Evidence: words=22 bullets=0
+
+### STRUCT-DENSITY `s-direction`
+
+Text density is in range.
+
+Evidence: words=15 bullets=0
 
 ### STRUCT-DENSITY `s-gap`
 
@@ -700,6 +1110,30 @@ Evidence: words=16 bullets=0
 Text density is in range.
 
 Evidence: words=14 bullets=1
+
+### STRUCT-DENSITY `s-pie`
+
+Text density is in range.
+
+Evidence: words=15 bullets=0
+
+### STRUCT-DENSITY `s-premortem`
+
+Text density is in range.
+
+Evidence: words=65 bullets=3
+
+### STRUCT-DENSITY `s-rank`
+
+Text density is in range.
+
+Evidence: words=9 bullets=0
+
+### STRUCT-DENSITY `s-rec-bad`
+
+Text density is in range.
+
+Evidence: words=12 bullets=1
 
 ### STRUCT-DENSITY `s-sec-app`
 
@@ -763,11 +1197,19 @@ The governing thought is a sentence.
 
 Title states one message.
 
+### STRUCT-ONE `s-axis`
+
+Title states one message.
+
 ### STRUCT-ONE `s-bridge`
 
 Title states one message.
 
 ### STRUCT-ONE `s-chart`
+
+Title states one message.
+
+### STRUCT-ONE `s-direction`
 
 Title states one message.
 
@@ -787,6 +1229,22 @@ Title states one message.
 
 Title states one message.
 
+### STRUCT-ONE `s-pie`
+
+Title states one message.
+
+### STRUCT-ONE `s-premortem`
+
+Title states one message.
+
+### STRUCT-ONE `s-rank`
+
+Title states one message.
+
+### STRUCT-ONE `s-rec-bad`
+
+Title states one message.
+
 ### STRUCT-ONE `s-slop`
 
 Title states one message.
@@ -798,10 +1256,6 @@ Title states one message.
 ### STRUCT-ONE `s-tornado`
 
 Title states one message.
-
-### STRUCT-ORDER `storyline`
-
-Appendix material is at the end of the deck.
 
 ### STRUCT-SECTION `storyline`
 
@@ -815,11 +1269,19 @@ The deck opens the argument with an executive summary.
 
 Action title has a verb, so it can carry the storyline.
 
+### STRUCT-TITLE `s-axis`
+
+Action title has a verb, so it can carry the storyline.
+
 ### STRUCT-TITLE `s-bridge`
 
 Action title has a verb, so it can carry the storyline.
 
 ### STRUCT-TITLE `s-chart`
+
+Action title has a verb, so it can carry the storyline.
+
+### STRUCT-TITLE `s-direction`
 
 Action title has a verb, so it can carry the storyline.
 
@@ -832,6 +1294,18 @@ Action title has a verb, so it can carry the storyline.
 Action title has a verb, so it can carry the storyline.
 
 ### STRUCT-TITLE `s-mix-ok`
+
+Action title has a verb, so it can carry the storyline.
+
+### STRUCT-TITLE `s-pie`
+
+Action title has a verb, so it can carry the storyline.
+
+### STRUCT-TITLE `s-premortem`
+
+Action title has a verb, so it can carry the storyline.
+
+### STRUCT-TITLE `s-rec-bad`
 
 Action title has a verb, so it can carry the storyline.
 
@@ -859,6 +1333,10 @@ Table 'pilot' matches schema 'build_costs' (2 rows).
 
 Every metric and assumption carries a source and a known evidence tag.
 
+### WWHTBT-KILLER `cond-regulatory`
+
+Killer condition confidence is 0.92.
+
 ### WWHTBT-TEST `cond-arpu`
 
 Load-bearing condition has a test.
@@ -872,6 +1350,10 @@ Load-bearing condition has a test.
 Load-bearing condition has a test.
 
 ### WWHTBT-TEST `cond-orphan`
+
+Load-bearing condition has a test.
+
+### WWHTBT-TEST `cond-regulatory`
 
 Load-bearing condition has a test.
 
@@ -935,6 +1417,110 @@ Load-bearing condition has a test.
     "mean": 75230101.24830443,
     "success_rate": 0.7105,
     "success_threshold": 60000000.0
-  }
+  },
+  "premortem": [
+    {
+      "id": "cond-takeup",
+      "statement": "Take-up reaches 28 percent of homes passed by month 24.",
+      "confidence": 0.35,
+      "killer": true,
+      "load_bearing": true,
+      "score": 3.1283,
+      "gap": "confidence is only 0.35, and nothing has confirmed it yet",
+      "test": "The three-metro trial shows at least 22 percent by month 12.",
+      "evidence_tag": "EV-TAKEUP"
+    },
+    {
+      "id": "cond-cts",
+      "statement": "Cost to serve is the input that moves contribution the most.",
+      "confidence": 0.7,
+      "killer": false,
+      "load_bearing": true,
+      "score": 0.8371,
+      "gap": "the deck never says what evidence would change the call",
+      "test": "Rebuild the one-way table after the cost study refresh.",
+      "evidence_tag": "EV-CTS"
+    },
+    {
+      "id": "cond-orphan",
+      "statement": "Wholesale dark-fiber rates stay flat through FY27.",
+      "confidence": 0.6,
+      "killer": false,
+      "load_bearing": true,
+      "score": 0.8,
+      "gap": "the deck never says what evidence would change the call",
+      "test": "The Q2 contract renewal prices within 3 percent of the current rate.",
+      "evidence_tag": "EV-WHOLESALE"
+    }
+  ],
+  "premortem_ranking": [
+    {
+      "id": "cond-takeup",
+      "statement": "Take-up reaches 28 percent of homes passed by month 24.",
+      "confidence": 0.35,
+      "killer": true,
+      "load_bearing": true,
+      "score": 3.1283,
+      "gap": "confidence is only 0.35, and nothing has confirmed it yet",
+      "test": "The three-metro trial shows at least 22 percent by month 12.",
+      "evidence_tag": "EV-TAKEUP"
+    },
+    {
+      "id": "cond-cts",
+      "statement": "Cost to serve is the input that moves contribution the most.",
+      "confidence": 0.7,
+      "killer": false,
+      "load_bearing": true,
+      "score": 0.8371,
+      "gap": "the deck never says what evidence would change the call",
+      "test": "Rebuild the one-way table after the cost study refresh.",
+      "evidence_tag": "EV-CTS"
+    },
+    {
+      "id": "cond-orphan",
+      "statement": "Wholesale dark-fiber rates stay flat through FY27.",
+      "confidence": 0.6,
+      "killer": false,
+      "load_bearing": true,
+      "score": 0.8,
+      "gap": "the deck never says what evidence would change the call",
+      "test": "The Q2 contract renewal prices within 3 percent of the current rate.",
+      "evidence_tag": "EV-WHOLESALE"
+    },
+    {
+      "id": "cond-arpu",
+      "statement": "Blended ARPU stays at or above $55 per line per month.",
+      "confidence": 0.75,
+      "killer": false,
+      "load_bearing": true,
+      "score": 0.6482,
+      "gap": "the deck never says what evidence would change the call",
+      "test": "The price test holds ARPU within $4 of plan after two quarters.",
+      "evidence_tag": "EV-ARPU"
+    },
+    {
+      "id": "cond-churn",
+      "statement": "Monthly churn stays near 1.1 percent.",
+      "confidence": 0.8,
+      "killer": false,
+      "load_bearing": true,
+      "score": 0.4,
+      "gap": "the deck never says what evidence would change the call",
+      "test": "Retention dashboard stays inside 0.9 to 1.3 percent for two quarters.",
+      "evidence_tag": "EV-CHURN"
+    },
+    {
+      "id": "cond-regulatory",
+      "statement": "The franchise approval arrives before construction starts.",
+      "confidence": 0.92,
+      "killer": true,
+      "load_bearing": true,
+      "score": 0.32,
+      "gap": "this is a killer assumption and no slide accepts or rejects it",
+      "test": "Counsel confirms the franchise order by 1 April.",
+      "evidence_tag": "EV-REG"
+    }
+  ],
+  "premortem_added": true
 }
 ```

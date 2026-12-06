@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 from deckcheck.models import DeckcheckError
-from deckcheck.pipeline import build, lint_target, validate_target
+from deckcheck.pipeline import build, lint_target, refresh_target, validate_target
 from deckcheck.report import summary_text, to_json, write_json, write_markdown
 from deckcheck.spec import DeckSpec
 from deckcheck.store import Benchmark, BenchmarkStore
@@ -61,6 +61,14 @@ def _parser() -> argparse.ArgumentParser:
     validate_cmd.add_argument("--report", type=Path)
     validate_cmd.add_argument("--json-file", type=Path)
     validate_cmd.set_defaults(func=_validate)
+
+    refresh_cmd = sub.add_parser("refresh", parents=[common], help="Re-read bound sources, update values, and re-render.")
+    refresh_cmd.add_argument("spec")
+    refresh_cmd.add_argument("--out-dir", type=Path)
+    refresh_cmd.add_argument("--in-place", action="store_true")
+    refresh_cmd.add_argument("--report", type=Path)
+    refresh_cmd.add_argument("--json-file", type=Path)
+    refresh_cmd.set_defaults(func=_refresh)
 
     schema_cmd = sub.add_parser("spec", parents=[common], help="Spec utilities.")
     schema_sub = schema_cmd.add_subparsers(dest="spec_command", required=True)
@@ -147,6 +155,18 @@ def _validate(args: argparse.Namespace) -> int:
         write_markdown(result.report, args.report)
     if args.json_file:
         write_json(result.report, args.json_file, full=args.full)
+    _emit(args, result.report)
+    return 1 if result.report.status == "fail" else 0
+
+
+def _refresh(args: argparse.Namespace) -> int:
+    result = refresh_target(args.spec, out_dir=args.out_dir, in_place=args.in_place)
+    out_dir = args.out_dir or Path(args.spec).parent / "out"
+    report_path = args.report or Path(out_dir) / "report.md"
+    json_path = args.json_file or Path(out_dir) / "report.json"
+    report_path.parent.mkdir(parents=True, exist_ok=True)
+    write_markdown(result.report, report_path)
+    write_json(result.report, json_path, full=args.full)
     _emit(args, result.report)
     return 1 if result.report.status == "fail" else 0
 

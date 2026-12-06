@@ -10,7 +10,7 @@ import re
 
 from deckcheck.models import Finding
 from deckcheck.prose import word_count
-from deckcheck.spec import DeckSpec, SlideSpec
+from deckcheck.spec import DeckSpec, SlideSpec, cell_plain
 
 _VERBS = frozenset(
     """
@@ -191,7 +191,7 @@ def _density(spec: DeckSpec, slide: SlideSpec) -> list[Finding]:
     if slide.table:
         parts.extend(slide.table.columns)
         for row in slide.table.rows:
-            parts.extend("" if cell is None else str(cell) for cell in row)
+            parts.extend("" if cell_plain(cell) is None else str(cell_plain(cell)) for cell in row)
     count = word_count(" ".join(parts))
     bullets = len(slide.bullets)
     style = spec.style
@@ -261,12 +261,13 @@ def slide_quantities(slide: SlideSpec) -> list[str]:
     if slide.table:
         for row in slide.table.rows:
             for cell in row:
-                if isinstance(cell, bool):
+                plain = cell_plain(cell)
+                if isinstance(plain, bool):
                     continue
-                if isinstance(cell, (int, float)):
-                    found.append(str(cell))
-                elif isinstance(cell, str):
-                    found.extend(quantities(cell))
+                if isinstance(plain, (int, float)):
+                    found.append(str(plain))
+                elif isinstance(plain, str):
+                    found.extend(quantities(plain))
     return found
 
 
